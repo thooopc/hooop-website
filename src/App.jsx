@@ -2071,7 +2071,7 @@ const INDEX_BRANDS = ["Amazon", "Mastercard", "Lego", "UNICEF", "Nestlé", "Dyso
 const EsgMediaIndexView = ({ navigateTo }) => {
   useSeo({
     title: "ESG Media Index India: Sustainable Media Planning | HOOOP × The GoodNet",
-    description: "India's first ESG Media Index. Score every placement on carbon, content and corporate signals — and use them to cut CPC and wasted spend, not just to report afterwards.",
+    description: "India's first ESG Media Index. Score every placement on carbon, content and corporate signals, and use them to cut CPC and wasted spend, not just to report afterwards.",
     path: "/esg-media-index",
     jsonLd: {
       "@context": "https://schema.org",
@@ -2778,7 +2778,7 @@ const APP_SECTION_SEO = {
     title: "HOOOP Collective: Sustainable Marketing & Growth Strategy for Indian Brands",
     // Explicit rather than derived from the hero: the on-page line is now
     // deliberately short, which makes a thin search snippet.
-    description: "A marketing and strategy collective for climate and circular businesses — sustainable marketing, brand strategy, market intelligence and behavioural insight.",
+    description: "A marketing and strategy collective for climate and circular businesses: sustainable marketing, brand strategy, market intelligence and behavioural insight.",
     path: "/"
   },
   manifesto: {
