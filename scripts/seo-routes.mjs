@@ -16,7 +16,7 @@ const post = (slug, title, description) => [
 export const ROUTES = Object.fromEntries([
   ["/", {
     title: "HOOOP Collective: Sustainable Marketing & Growth Strategy for Indian Brands",
-    description: "A marketing and strategy collective for climate and circular businesses — sustainable marketing, brand strategy, market intelligence and behavioural insight.",
+    description: "A marketing and strategy collective for climate and circular businesses: sustainable marketing, brand strategy, market intelligence and behavioural insight.",
   }],
   ["/manifesto", {
     title: "Our Manifesto | HOOOP",
@@ -32,7 +32,7 @@ export const ROUTES = Object.fromEntries([
   }],
   ["/esg-media-index", {
     title: "ESG Media Index India: Sustainable Media Planning | HOOOP × The GoodNet",
-    description: "India's first ESG Media Index. Score every placement on carbon, content and corporate signals — and use them to cut CPC and wasted spend, not just to report afterwards.",
+    description: "India's first ESG Media Index. Score every placement on carbon, content and corporate signals, and use them to cut CPC and wasted spend, not just to report afterwards.",
   }],
   ["/prvaah", {
     title: "Prvaah: India, UK & EU ESG Market Entry Program | HOOOP",
