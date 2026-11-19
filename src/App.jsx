@@ -1579,8 +1579,8 @@ const SenseConsentModal = ({ onGranted, onCancel }) => {
         {/* Was "Before you run the check". The modal now opens after the
             result, so the heading names what the email unlocks. The two
             purposes below are unchanged, which is why CONSENT_NOTICE_VERSION
-            stays as it is. Placeholder wording pending Kahlo. */}
-        <h2 id="consent-title" className="text-xl font-bold text-gray-900 mb-3">See how to fix what Sense found</h2>
+            stays as it is. Wording by Kahlo: "change", never "fix". */}
+        <h2 id="consent-title" className="text-xl font-bold text-gray-900 mb-3">See what to change</h2>
         <p className="text-sm text-gray-600 mb-3">We'd like your email address so we can:</p>
         <ul className="text-sm text-gray-600 mb-5 list-disc pl-5 space-y-1">
           <li>follow up about your results or HOOOP's services, and</li>
@@ -1743,7 +1743,7 @@ Greenwashing Tool
 <span className="text-gray-400">Does your Sustainability Messaging Make Sense</span>
 </h1>
                    <p className="text-gray-500 text-sm md:text-base font-medium mb-6 leading-relaxed">
-Sense is a greenwashing checker for climate language and ESG messaging. It flags wording that tends to attract regulatory attention, so you can rethink it before you publish rather than after someone else does. It's a guiding light, not a verdict — and we're still learning where the lines fall too. These rules are new for all of us.
+Sense is a greenwashing checker for climate language and ESG messaging. It flags wording that tends to attract regulatory attention, so you can rethink it before you publish rather than after someone else does. It's a guiding light, not a verdict, and we're still learning where the lines fall too. These rules are new for all of us.
 </p>
                     {/* Was four white pills, each with the same green shield-check.
                         Four identical trust badges is the most generic pattern on the
@@ -1810,8 +1810,8 @@ Sense is a greenwashing checker for climate language and ESG messaging. It flags
             </div>
 
             <p className="text-[10px] text-gray-400 mb-8 pl-1">
-                {/* Placeholder wording, Nov 2026, pending Kahlo. */}
-                The check is free. We'll ask for your email once, when you want to see how to fix what it finds. See our{" "}
+                {/* Kahlo's wording, Nov 2026. Free first, the ask second. */}
+                The check is free. We ask for your email only if you want to see what to change. See our{" "}
                 <a href="/privacy" className="underline hover:text-gray-600">privacy notice</a>.
             </p>
 
@@ -1907,13 +1907,20 @@ Sense is a greenwashing checker for climate language and ESG messaging. It flags
                                     <div className="flex items-start gap-3">
                                         <Lock className="text-gray-400 shrink-0 mt-0.5" size={18} />
                                         <div>
-                                            {/* Placeholder wording pending Kahlo. */}
-                                            <p className="font-bold text-gray-900 text-base">How to fix {result.length === 1 ? "this flag" : `these ${result.length} flags`}</p>
-                                            <p className="text-sm text-gray-500 mt-1 leading-relaxed">What to change in each one, and the CCPA or ASCI rule it answers to.</p>
+                                            {/* Kahlo's wording. "Change", not "fix": the tool is a
+                                                guiding light, not a verdict, and "fix" says the
+                                                visitor broke something. No count in the heading,
+                                                so there is no singular/plural branch to get wrong.
+                                                "What each one needs" rather than a promise of
+                                                rewrites, because the tips are guidance, not
+                                                replacement wording. On a tool that catches
+                                                overclaiming, the panel must not overclaim. */}
+                                            <p className="font-bold text-gray-900 text-base">What to change, flag by flag</p>
+                                            <p className="text-sm text-gray-500 mt-1 leading-relaxed">What each one needs, and the CCPA or ASCI rule behind it.</p>
                                         </div>
                                     </div>
                                     <button type="button" onClick={requestUnlock} className="soft-btn-primary px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 self-start md:self-auto shrink-0">
-                                        Show me the fixes <ArrowRight size={16} />
+                                        Show me what to change <ArrowRight size={16} />
                                     </button>
                                 </div>
                             )}
@@ -2886,8 +2893,8 @@ const NAV_ITEMS = [
   { id: 'offerings', label: 'What We Do' },
   { id: 'sense', label: 'Sense', group: 'Tools' },
   // "Greenwashing" beside "Sense" under Tools left people unsure which to click
-  // first: one is the checker, the other is the reading. Placeholder label,
-  // Nov 2026, pending Kahlo.
+  // first: one is the checker, the other is the reading. Kahlo cleared
+  // "Guide", Nov 2026; her alternative was "Greenwashing 101".
   { id: 'greenwashing', label: 'Greenwashing Guide', group: 'Tools' },
   { id: 'esg-media-index', label: 'Media Index', group: 'Tools' },
   { id: 'prvaah', label: 'Prvaah', group: 'Tools' },
