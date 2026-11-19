@@ -1576,7 +1576,11 @@ const SenseConsentModal = ({ onGranted, onCancel }) => {
   return createPortal(
     <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="consent-title">
       <div className="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl my-auto">
-        <h2 id="consent-title" className="text-xl font-bold text-gray-900 mb-3">Before you run the check</h2>
+        {/* Was "Before you run the check". The modal now opens after the
+            result, so the heading names what the email unlocks. The two
+            purposes below are unchanged, which is why CONSENT_NOTICE_VERSION
+            stays as it is. Placeholder wording pending Kahlo. */}
+        <h2 id="consent-title" className="text-xl font-bold text-gray-900 mb-3">See how to fix what Sense found</h2>
         <p className="text-sm text-gray-600 mb-3">We'd like your email address so we can:</p>
         <ul className="text-sm text-gray-600 mb-5 list-disc pl-5 space-y-1">
           <li>follow up about your results or HOOOP's services, and</li>
@@ -1634,6 +1638,20 @@ const SenseAnalysisView = () => {
     const [result, setResult] = useState(null);
     const [error, setError] = useState("");
     const [showConsent, setShowConsent] = useState(false);
+    // Result first, fixes behind the email. Until Nov 2026 the email was asked
+    // for before the first check, so a visitor gave us their address before
+    // seeing anything Sense could do. Now everyone gets the check, the risk
+    // level and the list of flags. The email unlocks the part a marketer
+    // actually needs: what to change, and which rule it answers to.
+    //
+    // Read in an effect, not in render: there is no window during the
+    // build-time prerender.
+    const [unlocked, setUnlocked] = useState(false);
+    useEffect(() => {
+      try {
+        setUnlocked(window.localStorage.getItem(SENSE_CONSENT_KEY) === "true");
+      } catch (e) { /* storage blocked: stays locked, the modal still works */ }
+    }, []);
 
     const requestAnalyze = () => {
       if (!text.trim()) {
@@ -1641,14 +1659,15 @@ const SenseAnalysisView = () => {
         setResult(null);
         return;
       }
-      if (window.localStorage.getItem(SENSE_CONSENT_KEY) === "true") {
-        analyze();
-        return;
-      }
-      // Top of the funnel: someone wrote a claim and hit the gate. The ratio of
-      // this to sense_consent_submitted is what says whether the gate is
-      // costing us more than it collects.
-      track("sense_consent_shown");
+      analyze();
+    };
+
+    const requestUnlock = () => {
+      // Funnel top, now measured after the visitor has seen value rather than
+      // before. `gate` separates this series from the old before-the-check
+      // one, so the two shown/submitted ratios can be compared rather than
+      // blended.
+      track("sense_consent_shown", { gate: "after_result", issues_found: result ? result.length : 0 });
       setShowConsent(true);
     };
 
@@ -1791,13 +1810,14 @@ Sense is a greenwashing checker for climate language and ESG messaging. It flags
             </div>
 
             <p className="text-[10px] text-gray-400 mb-8 pl-1">
-                We'll ask for your email once before your first check. See our{" "}
+                {/* Placeholder wording, Nov 2026, pending Kahlo. */}
+                The check is free. We'll ask for your email once, when you want to see how to fix what it finds. See our{" "}
                 <a href="/privacy" className="underline hover:text-gray-600">privacy notice</a>.
             </p>
 
             {showConsent && (
                 <SenseConsentModal
-                    onGranted={() => { setShowConsent(false); analyze(); }}
+                    onGranted={() => { setShowConsent(false); setUnlocked(true); }}
                     onCancel={() => setShowConsent(false)}
                 />
             )}
@@ -1862,17 +1882,41 @@ Sense is a greenwashing checker for climate language and ESG messaging. It flags
                             </div>
                             {result.map((item, i) => (
                                 <div key={i} className="soft-card p-6 transition-all hover:scale-[1.01]">
-                                    <div className="flex flex-col md:flex-row md:items-center justify-between mb-3 gap-2">
-                                        <div className="flex items-center gap-3">
-                                            <AlertCircle className="text-red-400 shrink-0" size={18} />
-                                            <h4 className="font-bold text-base text-gray-900">{item.category}</h4>
-                                        </div>
-                                            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wide bg-gray-100 px-2 py-1 rounded self-start md:self-auto">{item.category}</span>
+                                    {/* The grey pill beside the heading printed
+                                        item.category a second time, word for
+                                        word. Removed. */}
+                                    <div className={`flex items-center gap-3 ${unlocked ? "mb-3" : ""}`}>
+                                        <AlertCircle className="text-red-400 shrink-0" size={18} />
+                                        <h4 className="font-bold text-base text-gray-900">{item.category}</h4>
                                     </div>
-                                    <p className="text-gray-500 pl-0 md:pl-8 leading-relaxed text-sm"><span className="font-bold text-gray-700">Rethink this:</span> {item.tip}</p>
+                                    {/* The fix and the rule it answers to are
+                                        what the email unlocks. Not rendered at
+                                        all while locked, rather than blurred:
+                                        blurred text is still read aloud by a
+                                        screen reader, and still in the page. */}
+                                    {unlocked && (
+                                      <>
+                                        <p className="text-gray-500 pl-0 md:pl-8 leading-relaxed text-sm"><span className="font-bold text-gray-700">Rethink this:</span> {item.tip}</p>
                                         {item.reference && (<p className="pl-0 md:pl-8 mt-3 text-[10px] text-gray-400 flex items-center gap-1"><BookOpen size={10} /> Ref: {item.reference}</p>)}
+                                      </>
+                                    )}
                                 </div>
                             ))}
+                            {!unlocked && (
+                                <div className="soft-card p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-5 justify-between">
+                                    <div className="flex items-start gap-3">
+                                        <Lock className="text-gray-400 shrink-0 mt-0.5" size={18} />
+                                        <div>
+                                            {/* Placeholder wording pending Kahlo. */}
+                                            <p className="font-bold text-gray-900 text-base">How to fix {result.length === 1 ? "this flag" : `these ${result.length} flags`}</p>
+                                            <p className="text-sm text-gray-500 mt-1 leading-relaxed">What to change in each one, and the CCPA or ASCI rule it answers to.</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" onClick={requestUnlock} className="soft-btn-primary px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 self-start md:self-auto shrink-0">
+                                        Show me the fixes <ArrowRight size={16} />
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>
@@ -2841,7 +2885,10 @@ const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'offerings', label: 'What We Do' },
   { id: 'sense', label: 'Sense', group: 'Tools' },
-  { id: 'greenwashing', label: 'Greenwashing', group: 'Tools' },
+  // "Greenwashing" beside "Sense" under Tools left people unsure which to click
+  // first: one is the checker, the other is the reading. Placeholder label,
+  // Nov 2026, pending Kahlo.
+  { id: 'greenwashing', label: 'Greenwashing Guide', group: 'Tools' },
   { id: 'esg-media-index', label: 'Media Index', group: 'Tools' },
   { id: 'prvaah', label: 'Prvaah', group: 'Tools' },
   { id: 'thinking', label: 'Our Thinking' },
