@@ -97,7 +97,7 @@ const SITE_CONTENT = {
             "They are also cheap, which is the entire trap. If you buy on cost per thousand impressions, made-for-advertising inventory wins every auction you allow it into. It is optimised to be the cheapest thing in the room.",
             { heading: "What actually fixed it" },
             "Not regulation. Nobody passed a law. There was no campaign, no pledge, and as far as we can tell no brand ever ran an ad about it.",
-            "What changed is that advertisers started getting log-level data \u2014 the actual, unaggregated list of every domain their money reached. Once buyers could read that list, three things happened quickly.",
+            "What changed is that advertisers started getting log-level data: the actual, unaggregated list of every domain their money reached. Once buyers could read that list, three things happened quickly.",
             "The number of active domains in a median plan fell from 53,799 to 28,958. The median number of supply-side platforms in the path dropped from 19 to 17. And the share of spend transacting through private marketplaces, where the buyer knows who the seller is, went from 64.5 per cent to 87.8 per cent.",
             "None of that is a moral decision. It is a buying decision that only became possible once people could see what they were buying.",
             { figure: "mfa-decline" },
@@ -110,7 +110,7 @@ const SITE_CONTENT = {
             { heading: "The part that did not improve" },
             "Made-for-advertising went from roughly two-thirds of measured programmatic waste to under one per cent. Total waste over the same period went from $20.0 billion to $26.8 billion. Up thirty-four per cent.",
             "That is not a contradiction. The industry solved the specific problem it could see and measure, and the money moved somewhere less legible.",
-            "The most recent benchmark, published in May 2026, makes the shape of it clear. Among the advertisers being measured, the top performers convert 54.0 per cent of their spend efficiently. The lower performers manage 32.1 per cent. Their true cost per thousand is $7.46 against $19.04 \u2014 the same impressions, two and a half times the price.",
+            "The most recent benchmark, published in May 2026, makes the shape of it clear. Among the advertisers being measured, the top performers convert 54.0 per cent of their spend efficiently. The lower performers manage 32.1 per cent. Their true cost per thousand is $7.46 against $19.04: the same impressions, two and a half times the price.",
             "The gap is widening, not closing. The fix works. It works for the people who are measuring.",
             { heading: "Where India actually sits" },
             "Here is a fact about Indian digital advertising that we had not seen written down anywhere.",
@@ -118,11 +118,11 @@ const SITE_CONTENT = {
             "India was the lowest in the dataset, at 5.50 per cent.",
             "The report's own explanation is that India's digital economy is mobile-first and app-centric, and app inventory is easier to validate than the open web. That sounds right to us, though it is an explanation rather than a proof.",
             "We would be careful with what this number does and does not say. Invalid traffic and made-for-advertising are different problems measured by different methods, and adding them together would be wrong. Lunio also sells invalid traffic protection, so it is not a disinterested source; we are using the ranking rather than the absolute figure, because the ordering is consistent with what other vendors report.",
-            "But taken at face value it points somewhere interesting. India's problem is not that a large share of the traffic is fake. On the available evidence it is the least fake of any major market. The problem is that almost nobody here is running the other checks \u2014 the ones that moved the global numbers.",
+            "But taken at face value it points somewhere interesting. India's problem is not that a large share of the traffic is fake. On the available evidence it is the least fake of any major market. The problem is that almost nobody here is running the other checks, the ones that moved the global numbers.",
             "The ANA benchmark that produced all of the figures above had 86 participants in its most recent quarter, 66 of them actively contributing data. They are overwhelmingly large American advertisers. There is no Indian equivalent, which means Indian buyers currently have no benchmark to fail against.",
             { heading: "What we would do on an Indian plan" },
             "None of this requires new technology. All of it is available to anyone spending money programmatically today.",
-            "Ask for the full domain list. Not the top twenty by spend \u2014 all of them. The length of that list is the single most diagnostic number on a media plan, and most Indian advertisers have never seen theirs.",
+            "Ask for the full domain list. Not the top twenty by spend. All of them. The length of that list is the single most diagnostic number on a media plan, and most Indian advertisers have never seen theirs.",
             "Count the intermediaries. How many supply-side platforms sit between your budget and the publisher? If the answer is more than a dozen, you are paying a margin at each one and you cannot tell which.",
             "Look at measurable rate before you look at viewability. Viewability of eighty per cent means nothing if only half the inventory was measurable in the first place.",
             "Then look at carbon. By the time you get there, the number will already have fallen, and you will have a sustainability result that came out of a procurement exercise rather than a budget line.",
@@ -155,18 +155,18 @@ const SITE_CONTENT = {
             "100% is an absolute with no defined basis. A hundred per cent of what, measured how? Natural has no regulatory definition, so it means whatever the reader assumes it means. Healthy is a conclusion the buyer should be drawing, not one the pack should be asserting.",
             "The 2020 Labelling and Display Regulations put it plainly: a label must not create an erroneous impression, and must indicate the true nature of the food.",
             "That sentence reads differently with a sustainability claim in mind.",
-            "Every unsupported claim opens what we call a Verification Vacuum — the space between what a brand says and what it can prove. FSSAI is not really policing vocabulary. It is closing that gap, one word at a time.",
+            "Every unsupported claim opens what we call a Verification Vacuum: the space between what a brand says and what it can prove. FSSAI is not really policing vocabulary. It is closing that gap, one word at a time.",
             { figure: "verification-vacuum" },
             { heading: "The overlap is almost word for word" },
             "We built Sense to flag language on sustainability claims that tends to attract regulatory attention. The terms it flags most often are 100%, natural, eco-friendly, zero, and unqualified comparatives like better and greener.",
             "Two of those are the exact words FSSAI is currently striking off food packs.",
             "That is not coincidence. It is the same logic: that an unqualified absolute is indefensible, that an undefined adjective is a claim rather than a description, and that the burden of proof sits with whoever printed it.",
-            "India\u2019s CCPA guidelines on greenwashing, introduced in 2024, use recognisably the same reasoning. So does ASCI. Different regulator, different aisle, same test \u2014 can you substantiate the specific thing the buyer will understand you to have said?",
+            "India\u2019s CCPA guidelines on greenwashing, introduced in 2024, use recognisably the same reasoning. So does ASCI. Different regulator, different aisle, same test: can you substantiate the specific thing the buyer will understand you to have said?",
             { cta: "Check your claims with Sense", to: "sense" },
             { heading: "Why we think food came first" },
             "Food is easier to enforce. The claims sit on physical packaging, the products are tested anyway, and the harm is legible to a consumer.",
             "Environmental claims are harder. Verifying a recycled-content percentage or a carbon-neutral claim means auditing a supply chain, not reading a label. That difficulty has bought green claims some time.",
-            "We would argue it has bought time rather than immunity. The machinery being built for food \u2014 notices, prohibition orders, named brands in the trade press \u2014 is the same machinery, at the same agencies, that will handle green claims as verification gets cheaper.",
+            "We would argue it has bought time rather than immunity. The machinery being built for food (notices, prohibition orders, named brands in the trade press) is the same machinery, at the same agencies, that will handle green claims as verification gets cheaper.",
             { heading: "The practical read" },
             "If you carry a 100% recycled claim, ask what the 100% attaches to. The bottle? The label? The carton it shipped in? If the honest answer needs a footnote, the footnote is the claim.",
             "If you use natural, clean or responsible on pack, you are relying on the reader supplying a definition you have not given them. That was the specific issue in the hazelnut spread notice.",
@@ -175,7 +175,7 @@ const SITE_CONTENT = {
             { heading: "What we do not know" },
             "We do not know the timeline. Enforcement on green claims in India has been slower and far less public than on food, and we have no basis for saying when that changes.",
             "We are also not certain the approach transfers cleanly. Food claims are largely verifiable from the product itself; environmental claims usually are not. That may mean enforcement lands differently rather than simply later.",
-            "There is a risk in the other direction too. Our own survey found roughly a third of Indian sustainability claims go out with no independent check \u2014 but it also found that seventy per cent of companies with genuinely strong credentials say nothing at all, from fear of scrutiny. A crackdown that pushes more brands into silence is not a good outcome either.",
+            "There is a risk in the other direction too. Our own survey found roughly a third of Indian sustainability claims go out with no independent check, but it also found that seventy per cent of companies with genuinely strong credentials say nothing at all, from fear of scrutiny. A crackdown that pushes more brands into silence is not a good outcome either.",
             { heading: "Where we have got to" },
             "The food industry is getting a live demonstration of what happens when a claim outruns its evidence. The words are the same. The regulations rhyme. The main difference is that green claims have not had their turn yet.",
             "The next decade of marketing will not belong to brands with the loudest sustainability stories. It will belong to the ones that can demonstrate them.",
@@ -189,32 +189,32 @@ const SITE_CONTENT = {
           slug: "how-indian-brands-verify-sustainability-claims",
           category: "Greenwashing",
           date: "July 29, 2026",
-          desc: "Our survey of Indian marketing professionals found that around a third of sustainability claims reach the public without any independent check. The interesting part is why — it is far more often process than intent.",
+          desc: "Our survey of Indian marketing professionals found that around a third of sustainability claims reach the public without any independent check. The interesting part is why. It is far more often process than intent.",
           content: [
             "When we ran the survey behind our Green Is the New Lie whitepaper, we expected to find a gap between what brands claim and what they can prove. What we did not expect was how many teams already know the gap exists and publish anyway.",
             "We asked Indian marketing professionals a deliberately plain question: how are your sustainability claims usually verified? The answers were more candid than we anticipated.",
             { heading: "What the survey found" },
             "Thirty per cent said third-party certifications. Twenty-two per cent said legal team approval. Twenty per cent said internal team assessment. Thirteen per cent said supplier data. And fifteen per cent told us, plainly, that they do not verify them at all.",
-            "That last number gets the headline, and it should. But the number we keep returning to is thirty-five per cent — internal assessment plus no verification combined. That is the share of claims reaching the public with no independent check behind them at all. Roughly one in three.",
+            "That last number gets the headline, and it should. But the number we keep returning to is thirty-five per cent: internal assessment plus no verification combined. That is the share of claims reaching the public with no independent check behind them at all. Roughly one in three.",
             "An internal assessment is not nothing. Someone looked. But it is the same organisation marking its own homework, and under India's current rules that is no longer a defensible position if a claim is challenged.",
             { heading: "This is usually process, not intent" },
             "It would be easy to read thirty-five per cent as evidence that a third of Indian brands are deliberately misleading people. We do not think that is what is happening, and the rest of the data does not support it either.",
-            "Seventy per cent of companies with genuinely strong sustainability credentials told us they hold back from talking about them — what the industry has started calling greenhushing. These are not bad actors. They are teams who are doing real work and are frightened of being picked apart for the parts they have not solved yet.",
+            "Seventy per cent of companies with genuinely strong sustainability credentials told us they hold back from talking about them: what the industry has started calling greenhushing. These are not bad actors. They are teams who are doing real work and are frightened of being picked apart for the parts they have not solved yet.",
             "The most common barrier cited was not cost or cynicism. It was data. Marketers are asked to make claims about supply chains they cannot see into, using figures that sit with procurement, or with a supplier, or nowhere at all. The claim goes out because a campaign has a deadline and the substantiation does not have an owner.",
             "That is a process problem. Process problems are fixable, which is the more useful way to look at this.",
             { heading: "What changed, and why it matters now" },
             "Until recently, a vague green claim was a reputational risk. Since the CCPA's 2024 guidelines it is a legal one. Greenwashing is now classified as a misleading practice, liability extends to the brand, the agency and the endorser, and penalties run to ten lakh rupees for a first offence and fifty lakh for a repeat.",
-            "ASCI has tightened alongside it, requiring that the scope of a claim be defined — product, packaging, process or company — and that evidence be verifiable and independent. SEBI has started scrutinising ESG claims in BRSR filings, which quietly links what marketing says to what the business reports.",
+            "ASCI has tightened alongside it, requiring that the scope of a claim be defined (product, packaging, process or company) and that evidence be verifiable and independent. SEBI has started scrutinising ESG claims in BRSR filings, which quietly links what marketing says to what the business reports.",
             "We have written up the full regulatory picture, including what each body now expects and where the common failure points sit.",
             { cta: "Read the greenwashing playbook", to: "greenwashing" },
             { heading: "What good verification actually looks like" },
             "The teams handling this well are not necessarily the ones with the biggest sustainability budgets. They tend to have three unglamorous things in place.",
             "First, someone owns substantiation. Not the campaign, the claim. One named person who can produce the evidence behind a line of copy without a three-day search.",
             "Second, the claim is scoped before it is written. Whether the recycled content refers to the bottle or the label is decided at brief stage, not in a legal review a week before launch.",
-            "Third, the language is checked against the specific patterns regulators look for — absolutes, unqualified comparatives, future commitments without interim milestones. Most claims that get flagged are not lies. They are true statements phrased in a way that cannot be defended.",
+            "Third, the language is checked against the specific patterns regulators look for: absolutes, unqualified comparatives, future commitments without interim milestones. Most claims that get flagged are not lies. They are true statements phrased in a way that cannot be defended.",
             { heading: "A reasonable place to start" },
             "If you are not sure where your own messaging sits, the fastest check is to read your live claims the way a regulator would rather than the way a marketer does. That means asking, for each one: what specifically is being claimed, about what, and what evidence exists that someone outside this building could examine.",
-            "We built Sense for exactly that first pass. It scans your wording against the patterns that attract scrutiny and tells you which phrases would need substantiation. It is not legal advice and it will not tell you whether your claim is true — only you have that. But it will tell you which sentences are going to be asked about.",
+            "We built Sense for exactly that first pass. It scans your wording against the patterns that attract scrutiny and tells you which phrases would need substantiation. It is not legal advice and it will not tell you whether your claim is true. Only you have that. But it will tell you which sentences are going to be asked about.",
             { cta: "Check your claims with Sense", to: "sense" },
             "The rules here are new for everyone, ourselves included, and the guidance is still settling. We would rather compare notes with people working through the same questions than pretend we have this fully mapped. If you are wrestling with a claim you cannot quite substantiate, we are always up for that conversation.",
           ],
@@ -224,7 +224,7 @@ const SITE_CONTENT = {
           slug: "marine-circularity-india",
           category: "Circular Economy",
           date: "August 12, 2026",
-          desc: "Four things we keep being asked about marine circularity — what ocean-bound plastic actually means, why the claims get brands into trouble, whether seaweed packaging is real yet, and where the money is. Our current thinking, including what we are still unsure about.",
+          desc: "Four things we keep being asked about marine circularity: what ocean-bound plastic actually means, why the claims get brands into trouble, whether seaweed packaging is real yet, and where the money is. Our current thinking, including what we are still unsure about.",
           content: [
             "A sea turtle in a plastic ring changed consumer behaviour more effectively than three decades of policy. Marketing noticed. Ocean-Friendly, Reef-Safe and Made from Ocean Plastic went onto packs, and a genuine industry started forming underneath them.",
             "We work on the claims end of this, so most of what reaches us is a version of the same question: what can we actually say? This is where we have got to across four related problems. We have tried to be clear about which parts are established and which are still our opinion.",
@@ -233,21 +233,21 @@ const SITE_CONTENT = {
             "That is a narrow category. It is not the same as recovered marine plastic, which is collected from the water itself and is rarer and more expensive. It is not the same as recycled content generally.",
             "The gap between those definitions is where the trouble starts. A brand collecting waste hundreds of kilometres inland, then putting a blue wave on the pack, is making a marine claim it cannot support. Nobody in that chain necessarily lied. The logo did the work.",
             { heading: "The three ways marine claims fail" },
-            "The first is vagueness. Reef-Safe has no regulatory definition in India. Without naming a specific standard — avoiding the UV-blocking compounds associated with coral bleaching, say — it is a feeling rather than a claim.",
+            "The first is vagueness. Reef-Safe has no regulatory definition in India. Without naming a specific standard (avoiding the UV-blocking compounds associated with coral bleaching, say), it is a feeling rather than a claim.",
             "The second is the hidden trade-off. Fifteen per cent recycled ocean-bound plastic in a bottle is a real achievement and worth saying. It becomes a problem when the remaining eighty-five per cent is virgin plastic and the bottle is unrecyclable at end of life. The marine benefit is true. The impression is not.",
-            "The third is the misleading source above — inland waste presented as marine recovery.",
+            "The third is the misleading source above: inland waste presented as marine recovery.",
             "None of these require bad intent, which is what makes them common. They require someone in the approval chain to ask what the reader will conclude, rather than whether each word is defensible on its own. That question is the whole job.",
             { cta: "Check your claims with Sense", to: "sense" },
             { heading: "Why the supply chain is the actual constraint" },
             "Collection is the part everyone photographs. It is also the easy part.",
             "The difficulty is what happens next: sorting, washing, processing and certifying degraded material until it meets the specification of a global FMCG or fashion buyer. Ocean-bound plastic has usually been in sun and salt. It is contaminated and inconsistent in ways that virgin polymer is not.",
-            "A recycler cannot fund a high-capacity extrusion line without knowing someone will buy the pellets. A brand cannot commit to volume until it has seen consistent quality. We have watched that circle stall more than once, and we would argue it is a commercial coordination problem rather than a technical one — which is a more solvable kind of problem, if less interesting to write about.",
+            "A recycler cannot fund a high-capacity extrusion line without knowing someone will buy the pellets. A brand cannot commit to volume until it has seen consistent quality. We have watched that circle stall more than once, and we would argue it is a commercial coordination problem rather than a technical one, which is a more solvable kind of problem, if less interesting to write about.",
             "Traceability is the other half. Washed up on a beach is not a provenance record. Buyers increasingly want tracking from collection point to factory floor, and the brands that will still be making marine claims in five years are the ones building that now.",
             { heading: "Seaweed: genuinely promising, genuinely not ready" },
             "Seaweed grows fast, needs no fresh water or fertiliser, absorbs carbon as it grows, and produces materials that are home-compostable. On paper it is the most attractive packaging material anyone has proposed in a long time.",
             "Walk down an Indian supermarket aisle and you will not find it.",
             "The lab is not the constraint. Edible sachets and biodegradable films work. Getting them through the high-speed, high-heat packaging lines of a large FMCG manufacturer is an engineering problem nobody has fully solved, and it needs machinery makers at the table, not just material scientists. Then there is regulatory clearance, because an edible film is a food contact material and FSSAI treats it accordingly.",
-            "And scaling seaweed packaging means scaling seaweed farming — which is its own supply chain, with its own coastal communities, its own ecological limits, and a real risk of repeating extractive patterns in a new material.",
+            "And scaling seaweed packaging means scaling seaweed farming, which is its own supply chain, with its own coastal communities, its own ecological limits, and a real risk of repeating extractive patterns in a new material.",
             "We think this arrives. We do not think it arrives on the timeline the pitch decks suggest.",
             { heading: "The money is the quiet problem" },
             "Climate finance concentrates on land and sky: solar, EVs, agriculture. The ocean absorbs roughly a third of human carbon dioxide emissions and receives a fraction of the attention.",
@@ -271,13 +271,13 @@ const SITE_CONTENT = {
           desc: "Most sustainable products that fail do not fail on technology. They fail in procurement. What we have learned about the gap between a successful pilot and a purchase order.",
           content: [
             "We have sat in a lot of rooms where a sustainable material worked, everyone agreed it worked, and nothing was ordered.",
-            "That gap — between a pilot that succeeds and a purchase order that follows — is where most circular economy businesses in India actually die. It is rarely the technology.",
+            "That gap, between a pilot that succeeds and a purchase order that follows, is where most circular economy businesses in India actually die. It is rarely the technology.",
             { heading: "Procurement is a different department with a different job" },
             "A sustainability officer is measured on targets. A procurement officer is measured on cost, continuity of supply and risk. Those are not the same incentive, and a new biomaterial threatens all three of the second set.",
             "So the meeting where everyone is enthusiastic is often not the meeting that decides. We would argue most founders in this space are pitching the wrong department, brilliantly.",
             "What changes the answer is usually boring: a second source of supply, a quality specification that matches the existing one, a pilot that does not require the line to stop, and someone willing to carry the risk of the first order.",
             { heading: "The money is available but the shape is wrong" },
-            "Venture capital funds growth. The commercialisation gap needs something else — capital that de-risks a buyer's first order rather than a seller's next hire.",
+            "Venture capital funds growth. The commercialisation gap needs something else: capital that de-risks a buyer's first order rather than a seller's next hire.",
             "Blended finance, demonstration grants and government pilot funding exist for exactly this, and in our experience are under-used because they are administratively tedious rather than unavailable. That is an unglamorous thing to be good at, and it is often the difference.",
             { heading: "Credibility is a procurement requirement now" },
             "A buyer cannot adopt a material that might later be called greenwashing. The reputational risk transfers to them the moment it goes on their pack.",
@@ -288,7 +288,7 @@ const SITE_CONTENT = {
             "We are also aware that we see the businesses that come to us for help with the commercial side, which are disproportionately the ones already struggling with it. There may be a quieter set who never had this problem and whom we never meet.",
             { heading: "Where we have got to" },
             "The founders we have watched cross this gap did not have better technology than the ones who did not. They had a better answer to the question of who carries the risk of going first.",
-            "If you are stuck between a successful pilot and a purchase order, we would be interested to hear where it is jamming — it is the part of this work we find most useful to compare notes on.",
+            "If you are stuck between a successful pilot and a purchase order, we would be interested to hear where it is jamming. It is the part of this work we find most useful to compare notes on.",
           ],
        },
       {
@@ -296,7 +296,7 @@ const SITE_CONTENT = {
           slug: "cross-border-market-entry-esg-compliance-india-uk",
           category: "Market Access",
           date: "May 10, 2026",
-          desc: "Tariffs used to be the barrier to the UK and EU. Increasingly it is disclosure — carbon, labour, traceability. What that changes for an Indian business planning to export.",
+          desc: "Tariffs used to be the barrier to the UK and EU. Increasingly it is disclosure: carbon, labour, traceability. What that changes for an Indian business planning to export.",
           content: [
             "A textile manufacturer in Tiruppur exporting to a London retailer is now effectively selling two things: the fabric, and the data proving how it was made.",
             "The second one is newer, and a lot of businesses are not resourced for it.",
@@ -327,14 +327,14 @@ const SITE_CONTENT = {
           content: [
             "The cost of a bad environmental claim used to be embarrassment. That has changed, and the change is showing up in places finance teams care about.",
             { heading: "Diligence got specific" },
-            "Funds used to accept a slide about net-zero aspirations. Several we have spoken to now put environmental claims through the same treatment as revenue recognition — asking what the number counts, who verified it, and what happens to it under a stricter definition.",
+            "Funds used to accept a slide about net-zero aspirations. Several we have spoken to now put environmental claims through the same treatment as revenue recognition, asking what the number counts, who verified it, and what happens to it under a stricter definition.",
             "A brand narrative that runs ahead of what operations can evidence reads, in that room, as a governance signal. It suggests a management team comfortable with optimistic reporting, and that inference travels beyond sustainability.",
             { heading: "The trust discount is the expensive part" },
             "Fines are visible and usually survivable. What follows is not.",
             "Once a brand has been publicly corrected on a green claim, the market applies a discount to everything it says next. Acquisition costs rise because scepticism rises. Talent that joined for the mission becomes harder to keep. None of that appears as a line item, and all of it compounds.",
             { cta: "Read the greenwashing playbook", to: "greenwashing" },
             { heading: "Why the incentive is genuinely hard" },
-            "We want to be fair about this. The pressure to overstate is real and it comes from good places as often as bad ones — a founder who believes in the product, a marketing team asked to differentiate, a category where everyone else is claiming more than you.",
+            "We want to be fair about this. The pressure to overstate is real and it comes from good places as often as bad ones: a founder who believes in the product, a marketing team asked to differentiate, a category where everyone else is claiming more than you.",
             "Our own survey found that around a third of Indian sustainability claims reach the public with no independent check. Very few of those were deceptions. Most were deadlines meeting an absent owner for substantiation.",
             { heading: "What we are unsure about" },
             "We do not know how much of the valuation effect is priced in yet in India. The clearest evidence comes from European and US markets with longer enforcement histories, and we are extrapolating.",
@@ -354,7 +354,7 @@ const SITE_CONTENT = {
             "The consumer scepticism everyone describes is not apathy. It is exhaustion.",
             "People have watched oil companies position themselves as climate champions and fast fashion launch conscious collections while raising volumes. The reasonable response to that is disbelief, and disbelief is now the starting position.",
             { heading: "Perfection is the tell" },
-            "The instinct is to communicate harder — a better story, a cleaner narrative. We would argue that makes it worse.",
+            "The instinct is to communicate harder: a better story, a cleaner narrative. We would argue that makes it worse.",
             "A brand claiming to have solved a problem that everybody knows is unsolved is, to a sceptical reader, evidence of dishonesty rather than progress. The polish is the giveaway.",
             { heading: "What seems to work instead" },
             "The brands we have watched hold up publish the parts that are not finished. Packaging that is eighty per cent recyclable, and a plain explanation of why the last twenty per cent has no solution at scale yet. The carbon cost of their logistics, stated rather than omitted.",
@@ -364,11 +364,11 @@ const SITE_CONTENT = {
             "Every adjective you replace with a figure and a baseline reduces the surface area someone can attack. It also, in our experience, makes the copy better.",
             { cta: "Check your claims with Sense", to: "sense" },
             { heading: "The risk in this argument" },
-            "There is a version of transparency that becomes its own performance — the confessional sustainability report that lists small failures to distract from a large one. We have seen that too, and readers detect it about as fast as they detect the original problem.",
+            "There is a version of transparency that becomes its own performance: the confessional sustainability report that lists small failures to distract from a large one. We have seen that too, and readers detect it about as fast as they detect the original problem.",
             "We also do not know how far this generalises. Most of our evidence is from categories where the consumer already cares. In a category where nobody is asking, publishing your failures may just be handing critics material.",
             { heading: "Where we have got to" },
             "The brands we would bet on are the ones that have stopped trying to sound finished.",
-            "If you are rewriting a narrative that has started to feel defensive, we would be interested to see it — that particular problem is one we enjoy.",
+            "If you are rewriting a narrative that has started to feel defensive, we would be interested to see it. That particular problem is one we enjoy.",
           ],
        },
       {
@@ -414,15 +414,15 @@ const SITE_CONTENT = {
             "Which means the product being sold is partly informational. Businesses that have this data assembled move quickly. Businesses that do not spend six months assembling it while the buyer talks to someone else.",
             { heading: "The missing middle is where this bites" },
             "Large Indian corporates have sustainability teams. Small exporters are often outside the scope of the requirements altogether.",
-            "The businesses caught in between — mid-sized manufacturers who form the backbone of most Indian supply chains — carry the full compliance burden with none of the infrastructure. Transitioning energy, auditing suppliers and obtaining certification all require capital before they produce any return.",
+            "The businesses caught in between, mid-sized manufacturers who form the backbone of most Indian supply chains, carry the full compliance burden with none of the infrastructure. Transitioning energy, auditing suppliers and obtaining certification all require capital before they produce any return.",
             "Global climate finance has been slow to reach them, we would argue less from unwillingness than from verification cost: a UK fund cannot cheaply confirm the ESG credentials of an Indian mid-cap, so it does not try.",
             { cta: "How Prvaah works", to: "prvaah" },
             { heading: "What we are building toward" },
-            "Prvaah exists to reduce exactly that verification cost — standardising compliance data so an Indian business can present a credible position to UK capital without rebuilding it for every counterparty.",
+            "Prvaah exists to reduce exactly that verification cost: standardising compliance data so an Indian business can present a credible position to UK capital without rebuilding it for every counterparty.",
             "We should be honest that this is a thesis we are testing rather than a result we can report. It is early.",
             { heading: "What we do not know" },
             "We do not know how the agreement's sustainability provisions will be enforced in practice, and the gap between the text and the implementation is wide enough to matter.",
-            "We are also not certain the missing middle is best served by compliance support rather than by aggregation — several mid-caps presenting jointly might solve the verification problem more cheaply than each solving it alone. We have not tested that.",
+            "We are also not certain the missing middle is best served by compliance support rather than by aggregation: several mid-caps presenting jointly might solve the verification problem more cheaply than each solving it alone. We have not tested that.",
             { heading: "Where we have got to" },
             "The corridor is open, but it is open to businesses that can evidence where they stand rather than describe where they are heading.",
             "If you are exporting into the UK or planning to, we would be glad to compare notes on what your buyers are actually asking for.",
@@ -436,7 +436,7 @@ const SITE_CONTENT = {
           desc: "Climate communication has spent decades raising awareness, and awareness is now high. Behaviour has not followed. We think the gap is a design problem rather than a persuasion one.",
           content: [
             "Awareness of climate change in India is high. Purchasing behaviour has barely moved.",
-            "That gap has a name — the value-action gap — and a great deal of marketing money is still being spent as though the problem were awareness.",
+            "That gap has a name, the value-action gap, and a great deal of marketing money is still being spent as though the problem were awareness.",
             { heading: "Why more persuasion does not close it" },
             "People are not failing to buy sustainable products because they have not understood the argument. They are failing to buy them because the products cost more, are harder to find, or require a change of habit for a benefit that arrives somewhere else, later, to someone else.",
             "You cannot argue somebody out of that. We would argue the honest response is to change the offer rather than the messaging.",
@@ -445,7 +445,7 @@ const SITE_CONTENT = {
             "None of those ask the customer to make a sacrifice for the planet. They make the better option the easier option, and the environmental benefit arrives as a consequence rather than a request.",
             { heading: "The immediate benefit does the work" },
             "Behavioural research is consistent on this: distant, diffuse benefits lose to immediate, personal ones almost every time.",
-            "So the most effective sustainability communication we see rarely leads with the planet. It leads with money saved, time saved, health, or status — and lets the environmental case sit underneath, available to anyone who wants it.",
+            "So the most effective sustainability communication we see rarely leads with the planet. It leads with money saved, time saved, health, or status, and lets the environmental case sit underneath, available to anyone who wants it.",
             "This feels uncomfortable to a lot of people in this field. We understand why. We would still rather a purchase happened for a slightly self-interested reason than not happen for a noble one.",
             { heading: "Where we are less confident" },
             "We do not know how far this scales to categories where there is no personal benefit to lead with. Some sustainable choices genuinely cost the buyer more and always will, and we do not have a good answer for those beyond regulation.",
@@ -465,12 +465,12 @@ const SITE_CONTENT = {
             "The objection we hear most from mass-market fashion brands is straightforward: if we sell clothes that last, we sell fewer clothes.",
             "It is a reasonable worry and we think it misreads what circularity actually does to the revenue model.",
             { heading: "Extended producer responsibility changes the arithmetic" },
-            "EPR rules make a brand financially responsible for its garments at end of life. Once that cost lands on the balance sheet, the calculation behind durability changes — a product you will pay to dispose of is different from one you will not.",
+            "EPR rules make a brand financially responsible for its garments at end of life. Once that cost lands on the balance sheet, the calculation behind durability changes: a product you will pay to dispose of is different from one you will not.",
             "That is the mechanism worth understanding. Circularity stops being a values argument at the point where the linear model starts carrying a fee.",
             { heading: "The same garment, sold more than once" },
             "Resale is the clearest version. Second-hand transactions in your product are already happening on someone else's platform, and the margin is going there.",
             "A branded resale channel captures that margin and converts a one-time sale into a recurring asset. It also gives you a data relationship with the second and third owner, which most brands currently have no visibility of at all.",
-            "Repair works similarly, and does something resale does not. A repair is a service interaction — the customer arrives with a problem and leaves with it solved, which is a considerably stronger loyalty event than a discount code.",
+            "Repair works similarly, and does something resale does not. A repair is a service interaction: the customer arrives with a problem and leaves with it solved, which is a considerably stronger loyalty event than a discount code.",
             { heading: "Design decides whether any of it is possible" },
             "None of this works if the garment cannot be taken apart. A mono-material shirt can be recycled; a blended one with bonded trims largely cannot, whatever the label says.",
             "Which makes design for disassembly the least visible and most decisive part of the playbook. It is also the hardest to sell internally, because the cost is immediate and the benefit is years away and lands in a different department.",
@@ -509,7 +509,7 @@ const SITE_CONTENT = {
     },
     testimonials: [
       {
-        text: "At Everloop, we see Pravah as a continuum — not just an entry point but a journey. From ESG alignment to market pilots and long-term resilience, this platform helps sustainable enterprises flow between the UK and India with confidence, purpose, and accountability.",
+        text: "At Everloop, we see Pravah as a continuum, not just an entry point but a journey. From ESG alignment to market pilots and long-term resilience, this platform helps sustainable enterprises flow between the UK and India with confidence, purpose, and accountability.",
         name: "Marina Bradford",
         role: "Director, Everloop.Agency",
         image: "/marina-bradford.jpg"
@@ -644,7 +644,7 @@ const SITE_CONTENT = {
      {
       title: "PARTNER",
       headline: "Sometimes we partner rather than consult.",
-      desc: "When an idea is genuinely interesting, we get involved at a more fundamental level — bringing strategy, investment and network to drive growth and scale alongside you, rather than working to a brief.",
+      desc: "When an idea is genuinely interesting, we get involved at a more fundamental level, bringing strategy, investment and network to drive growth and scale alongside you, rather than working to a brief.",
       iconType: "trending"
     },
     {
@@ -1278,7 +1278,7 @@ const TrackerCard = ({ title, description, icon: Icon }) => (
 // carries its own accessible description.
 const POST_FIGURES = {
   "verification-vacuum": {
-    label: "Fig. 01 — The Verification Vacuum",
+    label: "Fig. 01: The Verification Vacuum",
     caption: "The gap is where regulators, journalists and procurement teams look first.",
     alt: "A wide bar labelled 'what you say' sits above a shorter bar labelled 'what you can prove'. The space between the two is labelled the verification vacuum.",
     svg: (
@@ -1304,7 +1304,7 @@ const POST_FIGURES = {
     )
   },
   "mfa-decline": {
-    label: "Fig. 02 \u2014 One number fell. The other did not.",
+    label: "Fig. 02: One number fell. The other did not.",
     caption: "Made-for-advertising collapsed as a share of spend, while total programmatic waste rose over the same period. Both are true, and the second is why the first is not the end of the story. Source: ANA Programmatic Transparency Benchmark, June 2023 to May 2026.",
     alt: "Made-for-advertising fell from 15 per cent of programmatic spend in 2023 to 1.1 per cent in 2026. Over a comparable period, total programmatic waste rose from 20.0 billion dollars to 26.8 billion dollars.",
     svg: (
@@ -1511,7 +1511,7 @@ const PrivacyView = () => {
       </p>
 
       <H>How long we keep it</H>
-      <p>Up to 24 months from your last interaction with Sense, or until you ask us to delete it — whichever is earlier.</p>
+      <p>Up to 24 months from your last interaction with Sense, or until you ask us to delete it, whichever is earlier.</p>
 
       <H>Your rights</H>
       <p>
@@ -1724,7 +1724,7 @@ Greenwashing Tool
 <span className="text-gray-400">Does your Sustainability Messaging Make Sense</span>
 </h1>
                    <p className="text-gray-500 text-sm md:text-base font-medium mb-6 leading-relaxed">
-Sense is a greenwashing checker for climate language and ESG messaging. It flags wording that tends to attract regulatory attention, so you can rethink it before you publish rather than after someone else does. It's a guiding light, not a verdict — and we're still learning where the lines fall too. These rules are new for all of us.
+Sense is a greenwashing checker for climate language and ESG messaging. It flags wording that tends to attract regulatory attention, so you can rethink it before you publish rather than after someone else does. It's a guiding light, not a verdict, and we're still learning where the lines fall too. These rules are new for all of us.
 </p>
                     {/* Was four white pills, each with the same green shield-check.
                         Four identical trust badges is the most generic pattern on the
@@ -2054,9 +2054,9 @@ const PillButton = ({ children, primary = false, onClick }) => (
 
 // --- ESG MEDIA INDEX (HOOOP x The GoodNet) ---
 const INDEX_PILLARS = [
-  { name: "Consumption", icon: Zap, copy: "Energy use, delivery waste, and ad efficiency across the supply path — the same things that quietly inflate your CPMs." },
+  { name: "Consumption", icon: Zap, copy: "Energy use, delivery waste, and ad efficiency across the supply path: the same things that quietly inflate your CPMs." },
   { name: "Content", icon: FileText, copy: "Content analysis of where your ad actually lands, and how well that environment fits what your brand has committed to." },
-  { name: "Corporate", icon: Scale, copy: "Whether the media owner behind the placement operates responsibly — editorial standards, data practices, governance." },
+  { name: "Corporate", icon: Scale, copy: "Whether the media owner behind the placement operates responsibly: editorial standards, data practices, governance." },
 ];
 
 const INDEX_BANDS = [
@@ -2102,7 +2102,7 @@ const EsgMediaIndexView = ({ navigateTo }) => {
         <ScrollReveal delay={300}>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed mb-4">
             Most media plans treat sustainability as something you report on after the campaign ends. We think that's a
-            missed opportunity — because the signals that make media cleaner are largely the same ones that make it work harder.
+            missed opportunity, because the signals that make media cleaner are largely the same ones that make it work harder.
           </p>
           <p className="text-base text-gray-500 max-w-2xl leading-relaxed mb-10">
             India's first ESG Media Index, built with <a href="https://wearethegoodnet.com/" target="_blank" rel="noopener noreferrer" className="text-teal-600 font-bold hover:underline">The GoodNet</a>.
@@ -2127,7 +2127,7 @@ const EsgMediaIndexView = ({ navigateTo }) => {
           <p className="text-gray-600 max-w-3xl leading-relaxed mb-10">
             This surprised us too when we first saw the data. Quality journalism, low ad clutter, short supply chains and
             low invalid traffic all reduce a campaign's carbon footprint. They also happen to be the markers of inventory
-            that gets seen by actual humans. You are usually optimising for both at once — most plans just never measure it that way.
+            that gets seen by actual humans. You are usually optimising for both at once. Most plans just never measure it that way.
           </p>
         </ScrollReveal>
         <div className="grid md:grid-cols-2 gap-5">
@@ -2136,7 +2136,7 @@ const EsgMediaIndexView = ({ navigateTo }) => {
               <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-3">What you remove</p>
               <ul className="space-y-2 text-sm text-gray-600">
                 {["Ad clutter and low-viewability placements", "Long, leaky programmatic supply paths", "Invalid traffic and ad fraud", "Made-for-advertising inventory"].map((t, i) => (
-                  <li key={i} className="flex gap-2"><span className="text-gray-300">—</span>{t}</li>
+                  <li key={i} className="flex gap-2"><span className="text-gray-300">&middot;</span>{t}</li>
                 ))}
               </ul>
             </div>
@@ -2160,7 +2160,7 @@ const EsgMediaIndexView = ({ navigateTo }) => {
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">What the index actually measures</h2>
           <p className="text-gray-600 max-w-3xl leading-relaxed mb-10">
             Every domain and placement is scored out of 100 across three families of signal, then weighted against
-            the commitments your business has already made — not a generic definition of "good".
+            the commitments your business has already made, not a generic definition of "good".
           </p>
         </ScrollReveal>
         <div className="grid md:grid-cols-3 gap-5 mb-10">
@@ -2337,7 +2337,7 @@ const GreenwashingView = ({ navigateTo }) => {
                             <h2 className="text-4xl md:text-5xl font-bold mb-6">The Central Challenge</h2>
                             <div className="w-20 h-2 bg-green-500 rounded-full mb-8"></div>
                             <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mb-8">
-                                The result is a <span className="font-bold text-gray-800">'Sustainability Gap'</span>—or as <span className="font-bold text-gray-900">Brand Finance</span> defines it, the <span className="font-bold text-gray-900">Sustainability Perceptions Gap (SPG)</span>.
+                                The result is a <span className="font-bold text-gray-800">'Sustainability Gap'</span>, or as <span className="font-bold text-gray-900">Brand Finance</span> defines it, the <span className="font-bold text-gray-900">Sustainability Perceptions Gap (SPG)</span>.
                             </p>
                         </ScrollReveal>
                     </div>
@@ -3804,8 +3804,12 @@ const App = React.forwardRef((props, ref) => {
           {activeSection === 'contact' && (
              <section className="py-24 min-h-screen flex flex-col items-center justify-center animate-fade-in-up px-6">
                 <div className="max-w-4xl w-full text-center">
-                    <h1 className="text-5xl lg:text-7xl font-black text-[#313b4e] mb-6 tracking-tighter">Let's Talk.</h1>
-                    <p className="text-xl text-gray-500 mb-16 font-light">Ready to reimagine growth?</p>
+                    {/* "Ready to reimagine growth?" sat here until Dec 2026. Arvind,
+                        23 Oct: "i dont want anyone to say reimagine". The fix sat on
+                        an unmerged branch for six weeks, so it is made again here on
+                        its own. Nothing replaces it: the card below already says
+                        we are always open for a good conversation. */}
+                    <h1 className="text-5xl lg:text-7xl font-black text-[#313b4e] mb-12 tracking-tighter">Let's Talk.</h1>
 
                     <div className="bg-[#F0F0F3] p-10 md:p-16 rounded-[3rem] shadow-[-10px_-10px_30px_#FFFFFF,10px_10px_30px_#AEAEC040] transform hover:scale-[1.01] transition-transform duration-300">
                         <p className="text-xl md:text-2xl text-gray-600 font-medium mb-8 leading-relaxed">

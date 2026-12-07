@@ -119,6 +119,13 @@ from their own credentials deck.
 **Words that were deliberately removed. Do not reintroduce:**
 
 - *venture lab*, *venture studio*, *venture building*, *valley of death*, *cohorts*
+- *reimagine*, in any form. Arvind, 23 Oct 2026: "i dont want anyone to say
+  reimagine." It sat on /contact until Dec 2026 because the first fix was
+  stranded on an unmerged branch.
+- **Em dashes in any copy**, including post bodies, figure captions and meta
+  descriptions. 57 were cleared in Dec 2026. Some were written as the escape
+  `—` rather than the character, so search for both. The one in Sense's
+  input normaliser is code, not copy, and must stay.
 - *ESG consulting* — a domain they explicitly do not operate in
 - *established* businesses — rejected as a qualifier
 - *scale-ups* / *startups* in positioning copy. They are senior practitioners
