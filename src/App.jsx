@@ -1531,16 +1531,58 @@ const PrivacyView = () => {
   );
 };
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const SenseConsentModal = ({ onGranted, onCancel }) => {
   const [email, setEmail] = useState("");
   const [checked, setChecked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
+  // Keyboard and focus, fixed after the Dec 2026 UX audit. Until then focus
+  // stayed on the button behind the overlay, Escape did nothing, Tab walked
+  // out of the dialog into the page underneath, and closing dropped focus on
+  // <body>. Now: focus lands on the email field, Tab cycles inside the dialog,
+  // Escape cancels, and focus goes back to whatever opened the dialog.
+  //
+  // onCancel is an inline arrow in the parent, so it is a new function every
+  // render. Held in a ref so this effect runs once and never re-steals focus.
+  const dialogRef = useRef(null);
+  const emailRef = useRef(null);
+  const cancelRef = useRef(onCancel);
+  cancelRef.current = onCancel;
+  useEffect(() => {
+    const opener = document.activeElement;
+    emailRef.current?.focus();
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); cancelRef.current(); return; }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const f = [...dialogRef.current.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')];
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      // After a successful unlock the opening button is gone from the page,
+      // so only hand focus back if it still exists.
+      if (opener && opener.isConnected && typeof opener.focus === "function") opener.focus();
+    };
+  }, []);
+
+  // Validate when the visitor leaves the field, not only on submit, and clear
+  // the moment they start correcting it. Empty is not an error until submit.
+  const onEmailBlur = () => {
+    if (email && !EMAIL_RE.test(email)) setError("Please enter a valid email address.");
+  };
+
   const submit = async () => {
     setError("");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!EMAIL_RE.test(email)) {
       setError("Please enter a valid email address.");
+      emailRef.current?.focus();
       return;
     }
     if (!checked) {
@@ -1575,7 +1617,7 @@ const SenseConsentModal = ({ onGranted, onCancel }) => {
   // for position:fixed and push this dialog off-viewport.
   return createPortal(
     <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="consent-title">
-      <div className="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl my-auto">
+      <div ref={dialogRef} className="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl my-auto">
         {/* Was "Before you run the check". The modal now opens after the
             result, so the heading names what the email unlocks. The two
             purposes below are unchanged, which is why CONSENT_NOTICE_VERSION
@@ -1586,27 +1628,38 @@ const SenseConsentModal = ({ onGranted, onCancel }) => {
           <li>follow up about your results or HOOOP's services, and</li>
           <li>understand how Sense is used, so we can improve it.</li>
         </ul>
+        {/* A visible label: the placeholder alone vanished the moment anyone
+            typed, and screen readers had no name for the field. The
+            placeholder now only shows the format. */}
+        <label htmlFor="consent-email" className="block text-xs font-bold text-gray-700 mb-1.5">Email address</label>
         <input
+          id="consent-email"
+          ref={emailRef}
           type="email"
+          autoComplete="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
+          onBlur={onEmailBlur}
           placeholder="you@company.com"
-          className="soft-input w-full p-4 text-sm text-gray-700 outline-none mb-4 rounded-xl"
+          aria-invalid={error === "Please enter a valid email address." ? "true" : undefined}
+          aria-describedby={error ? "consent-error" : undefined}
+          className="soft-input w-full p-4 text-sm text-gray-700 outline-none focus-visible:ring-2 focus-visible:ring-gray-500 mb-4 rounded-xl"
         />
         <label className="flex gap-3 items-start text-xs text-gray-600 mb-4 cursor-pointer">
-          <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 shrink-0" />
+          <input type="checkbox" checked={checked} onChange={(e) => { setChecked(e.target.checked); if (error) setError(""); }} className="mt-0.5 shrink-0 w-4 h-4" />
           <span>
             I agree to HOOOP collecting my email for the two purposes above, as described in the{" "}
             <a href="/privacy" target="_blank" rel="noreferrer" className="underline font-bold text-gray-900">privacy notice</a>.
             I can withdraw this consent at any time.
           </span>
         </label>
-        {error && <p className="text-xs font-bold text-red-500 mb-3 flex items-center gap-1"><AlertTriangle size={12} /> {error}</p>}
+        {error && <p id="consent-error" role="alert" className="text-xs font-bold text-red-600 mb-3 flex items-center gap-1"><AlertTriangle size={12} /> {error}</p>}
+        {/* py-3 rather than py-2.5: at text-sm that is the 44px tap floor. */}
         <div className="flex gap-3 justify-end">
-          <button type="button" onClick={onCancel} className="px-5 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition-colors">
+          <button type="button" onClick={onCancel} className="px-5 py-3 rounded-full text-sm font-bold text-gray-600 hover:text-gray-900 transition-colors focus-visible:ring-2 focus-visible:ring-gray-500 outline-none">
             Cancel
           </button>
-          <button type="button" onClick={submit} disabled={submitting} className="soft-btn-primary px-6 py-2.5 rounded-full text-sm font-bold disabled:opacity-60">
+          <button type="button" onClick={submit} disabled={submitting} className="soft-btn-primary px-6 py-3 rounded-full text-sm font-bold disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 outline-none">
             {submitting ? "Saving…" : "Agree & continue"}
           </button>
         </div>
