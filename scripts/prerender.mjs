@@ -58,24 +58,51 @@ const headFor = (path, meta) => {
   ].join("\n    ");
 };
 
-// Load the SSR bundle. If it is missing or unloadable we still emit the
-// head-only pages rather than failing the build — a site with correct metadata
-// beats no deploy — but say so loudly, because silent degradation to head-only
-// is exactly the state this script was written to get out of.
+// Load the SSR bundle. This used to fall back to head-only output and let the
+// build pass, on the reasoning that correct metadata beats no deploy. That was
+// wrong twice over. The module error that stops the SSR bundle loading usually
+// breaks the browser bundle too, so the fallback shipped a blank page, not a
+// JS-only one: in Oct 2026 every route served 4.5 KB of head while Vercel said
+// READY. And a failed build leaves the previous good deployment serving, which
+// beats a green deploy of nothing. So it is fatal. Do not soften it.
 let renderRoute = null;
 const ssrEntry = join(root, "dist-ssr", "entry-server.js");
 if (existsSync(ssrEntry)) {
   try {
     ({ render: renderRoute } = await import(pathToFileURL(ssrEntry).href));
   } catch (err) {
-    console.warn(`\n  prerender: could not load the SSR bundle — ${err.message}`);
+    console.error(`\n  prerender: could not load the SSR bundle: ${err.message}`);
   }
 } else {
-  console.warn(`\n  prerender: no SSR bundle at dist-ssr/entry-server.js`);
+  console.error(`\n  prerender: no SSR bundle at dist-ssr/entry-server.js`);
 }
 if (!renderRoute) {
-  console.warn("  prerender: falling back to head-only output. Body content will be invisible to non-JS crawlers.\n");
+  console.error("  prerender: refusing to emit head-only pages. Fix the SSR error above.\n");
+  process.exit(1);
 }
+
+// No em dashes in anything a reader sees: body text, titles, meta and og
+// descriptions. A house rule since Oct 2026, and it kept coming back because
+// copy lives in a 4,000-line file and nine of the 57 cleared in Dec 2026 were
+// written as the escape —, which text searches for the character missed.
+// Checking the rendered HTML catches both forms, since they render the same.
+// Scripts, styles and comments are not copy and are skipped; Sense's input
+// normaliser legitimately contains an em dash in its regex.
+//
+// Each allowed exception names its page and exact text, and says why.
+const EM_DASH = /—|&mdash;|&#8212;|&#x2014;/i;
+const EM_DASH_ALLOWED = [
+  // A direct quotation from Marina Bradford, Everloop. Punctuation inside a
+  // partner's quote is not ours to change, and the quote also misspells the
+  // product as "Pravah". Both wait on her approving an amended version.
+  { path: "/prvaah", text: "as a continuum — not just an entry point" },
+];
+const copyOnly = (html) =>
+  html
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "");
+const emDashes = [];
 
 const ROOT_DIV = /<div id="root">\s*<\/div>/;
 
@@ -99,6 +126,19 @@ for (const [path, meta] of Object.entries(ROUTES)) {
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "index.html"), html, "utf8");
   written++;
+
+  let copy = copyOnly(html);
+  for (const a of EM_DASH_ALLOWED) if (a.path === path) copy = copy.split(a.text).join("");
+  const hit = copy.match(new RegExp(`[\\s\\S]{0,60}(?:${EM_DASH.source})[\\s\\S]{0,40}`, "i"));
+  if (hit) emDashes.push([path, hit[0].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()]);
+}
+
+if (emDashes.length) {
+  console.error(`\n  prerender: em dash in reader-facing copy on ${emDashes.length} route(s):`);
+  emDashes.forEach(([p, ctx]) => console.error(`    - ${p}: …${ctx}…`));
+  console.error("  Replace it with the punctuation the sentence needs, or add a named exception");
+  console.error("  to EM_DASH_ALLOWED with the reason. Failing the build.\n");
+  process.exit(1);
 }
 
 if (failed.length) {

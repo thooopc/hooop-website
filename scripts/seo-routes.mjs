@@ -71,7 +71,7 @@ export const ROUTES = Object.fromEntries([
     "FSSAI has spent months stripping words like 100%, natural and healthy off Indian food packaging. The reasoning it is using applies almost word for word to sustainability claims."),
   post("how-indian-brands-verify-sustainability-claims",
     "We Asked Indian Marketers How They Verify Green Claims. 15% Said They Don't.",
-    "Our survey of Indian marketing professionals found that around a third of sustainability claims reach the public without any independent check. The interesting part is why. It is far more often process than intent."),
+    "Our survey of Indian marketing professionals found that around a third of sustainability claims reach the public without any independent check. The interesting part is why: it is far more often process than intent."),
   post("marine-circularity-india",
     "Ocean Plastic, Seaweed and the Blue Economy: What Marine Claims Can Actually Be Proved",
     "What ocean-bound plastic actually means, the three ways marine claims fail, whether seaweed packaging is ready, and where the money is. Our current thinking, including what we are still unsure about."),

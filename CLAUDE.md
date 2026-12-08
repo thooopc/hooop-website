@@ -126,6 +126,13 @@ from their own credentials deck.
   descriptions. 57 were cleared in Dec 2026. Some were written as the escape
   `—` rather than the character, so search for both. The one in Sense's
   input normaliser is code, not copy, and must stay.
+  **The build now enforces this**: `scripts/prerender.mjs` fails on any em dash
+  in rendered copy or meta tags. A genuine exception goes in `EM_DASH_ALLOWED`
+  with its page, exact text and reason. The only one is the Everloop quote on
+  /prvaah, which also misspells the product as "Pravah" and waits on Marina
+  Bradford approving an amended version.
+- **Head-only prerender is fatal.** If the SSR bundle won't load, the build
+  fails rather than deploying empty pages as READY, which happened in Oct 2026.
 - *ESG consulting* — a domain they explicitly do not operate in
 - *established* businesses — rejected as a qualifier
 - *scale-ups* / *startups* in positioning copy. They are senior practitioners

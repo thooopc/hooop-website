@@ -189,7 +189,7 @@ const SITE_CONTENT = {
           slug: "how-indian-brands-verify-sustainability-claims",
           category: "Greenwashing",
           date: "July 29, 2026",
-          desc: "Our survey of Indian marketing professionals found that around a third of sustainability claims reach the public without any independent check. The interesting part is why. It is far more often process than intent.",
+          desc: "Our survey of Indian marketing professionals found that around a third of sustainability claims reach the public without any independent check. The interesting part is why: it is far more often process than intent.",
           content: [
             "When we ran the survey behind our Green Is the New Lie whitepaper, we expected to find a gap between what brands claim and what they can prove. What we did not expect was how many teams already know the gap exists and publish anyway.",
             "We asked Indian marketing professionals a deliberately plain question: how are your sustainability claims usually verified? The answers were more candid than we anticipated.",
@@ -414,7 +414,7 @@ const SITE_CONTENT = {
             "Which means the product being sold is partly informational. Businesses that have this data assembled move quickly. Businesses that do not spend six months assembling it while the buyer talks to someone else.",
             { heading: "The missing middle is where this bites" },
             "Large Indian corporates have sustainability teams. Small exporters are often outside the scope of the requirements altogether.",
-            "The businesses caught in between, mid-sized manufacturers who form the backbone of most Indian supply chains, carry the full compliance burden with none of the infrastructure. Transitioning energy, auditing suppliers and obtaining certification all require capital before they produce any return.",
+            "The businesses caught in between are mid-sized manufacturers who form the backbone of most Indian supply chains. They carry the full compliance burden with none of the infrastructure. Transitioning energy, auditing suppliers and obtaining certification all require capital before they produce any return.",
             "Global climate finance has been slow to reach them, we would argue less from unwillingness than from verification cost: a UK fund cannot cheaply confirm the ESG credentials of an Indian mid-cap, so it does not try.",
             { cta: "How Prvaah works", to: "prvaah" },
             { heading: "What we are building toward" },
@@ -436,7 +436,7 @@ const SITE_CONTENT = {
           desc: "Climate communication has spent decades raising awareness, and awareness is now high. Behaviour has not followed. We think the gap is a design problem rather than a persuasion one.",
           content: [
             "Awareness of climate change in India is high. Purchasing behaviour has barely moved.",
-            "That gap has a name, the value-action gap, and a great deal of marketing money is still being spent as though the problem were awareness.",
+            "That gap has a name: the value-action gap. A great deal of marketing money is still being spent as though the problem were awareness.",
             { heading: "Why more persuasion does not close it" },
             "People are not failing to buy sustainable products because they have not understood the argument. They are failing to buy them because the products cost more, are harder to find, or require a change of habit for a benefit that arrives somewhere else, later, to someone else.",
             "You cannot argue somebody out of that. We would argue the honest response is to change the offer rather than the messaging.",
@@ -445,7 +445,7 @@ const SITE_CONTENT = {
             "None of those ask the customer to make a sacrifice for the planet. They make the better option the easier option, and the environmental benefit arrives as a consequence rather than a request.",
             { heading: "The immediate benefit does the work" },
             "Behavioural research is consistent on this: distant, diffuse benefits lose to immediate, personal ones almost every time.",
-            "So the most effective sustainability communication we see rarely leads with the planet. It leads with money saved, time saved, health, or status, and lets the environmental case sit underneath, available to anyone who wants it.",
+            "So the most effective sustainability communication we see rarely leads with the planet. It leads with money saved, time saved, health, or status. The environmental case sits underneath, available to anyone who wants it.",
             "This feels uncomfortable to a lot of people in this field. We understand why. We would still rather a purchase happened for a slightly self-interested reason than not happen for a noble one.",
             { heading: "Where we are less confident" },
             "We do not know how far this scales to categories where there is no personal benefit to lead with. Some sustainable choices genuinely cost the buyer more and always will, and we do not have a good answer for those beyond regulation.",
@@ -509,7 +509,7 @@ const SITE_CONTENT = {
     },
     testimonials: [
       {
-        text: "At Everloop, we see Pravah as a continuum, not just an entry point but a journey. From ESG alignment to market pilots and long-term resilience, this platform helps sustainable enterprises flow between the UK and India with confidence, purpose, and accountability.",
+        text: "At Everloop, we see Pravah as a continuum — not just an entry point but a journey. From ESG alignment to market pilots and long-term resilience, this platform helps sustainable enterprises flow between the UK and India with confidence, purpose, and accountability.",
         name: "Marina Bradford",
         role: "Director, Everloop.Agency",
         image: "/marina-bradford.jpg"
@@ -2136,7 +2136,7 @@ const EsgMediaIndexView = ({ navigateTo }) => {
               <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-3">What you remove</p>
               <ul className="space-y-2 text-sm text-gray-600">
                 {["Ad clutter and low-viewability placements", "Long, leaky programmatic supply paths", "Invalid traffic and ad fraud", "Made-for-advertising inventory"].map((t, i) => (
-                  <li key={i} className="flex gap-2"><span className="text-gray-300">&middot;</span>{t}</li>
+                  <li key={i} className="flex gap-2"><span className="text-gray-300">&bull;</span>{t}</li>
                 ))}
               </ul>
             </div>
@@ -2337,7 +2337,7 @@ const GreenwashingView = ({ navigateTo }) => {
                             <h2 className="text-4xl md:text-5xl font-bold mb-6">The Central Challenge</h2>
                             <div className="w-20 h-2 bg-green-500 rounded-full mb-8"></div>
                             <p className="text-lg text-gray-600 leading-relaxed max-w-3xl mb-8">
-                                The result is a <span className="font-bold text-gray-800">'Sustainability Gap'</span>, or as <span className="font-bold text-gray-900">Brand Finance</span> defines it, the <span className="font-bold text-gray-900">Sustainability Perceptions Gap (SPG)</span>.
+                                The result is a <span className="font-bold text-gray-800">'Sustainability Gap'</span>. <span className="font-bold text-gray-900">Brand Finance</span> calls it the <span className="font-bold text-gray-900">Sustainability Perceptions Gap (SPG)</span>.
                             </p>
                         </ScrollReveal>
                     </div>
