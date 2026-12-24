@@ -2833,10 +2833,12 @@ const APP_SECTION_SEO = {
 // heading above them in the desktop sidebar so they read as a set rather than as
 // four more destinations.
 //
-// `hidden` only hides an item from the three top navs. The sitewide footer block
-// renders every item regardless, which is what keeps every page linked from
-// every other — see the crawlability note in CLAUDE.md. Do not make the footer
-// respect `hidden`.
+// `hidden` keeps an item out of the sidebar and both mobile navs. `footer` puts it
+// in the sitewide footer, which carries only the pages no menu reaches. The
+// sidebar is in the served HTML of every page, so it is what links the other nine
+// for crawlers. A hidden page needs `footer` or a link elsewhere, or nothing
+// points to it. The manifesto is neither, on Arvind's note: it is reached from
+// the "Read our manifesto" button on the homepage.
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'offerings', label: 'What We Do' },
@@ -2848,8 +2850,8 @@ const NAV_ITEMS = [
   { id: 'collective', label: 'Collective' },
   { id: 'contact', label: 'Contact' },
   { id: 'manifesto', label: 'Manifesto', hidden: true },
-  { id: 'research', label: 'Research', hidden: true },
-  { id: 'privacy', label: 'Privacy', hidden: true }
+  { id: 'research', label: 'Research', hidden: true, footer: true },
+  { id: 'privacy', label: 'Privacy', hidden: true, footer: true }
 ];
 
 // Turn a pathname into the section (and blog post, if any) it should render.
@@ -3832,17 +3834,15 @@ const App = React.forwardRef((props, ref) => {
             <p className="text-gray-400 text-xs font-medium uppercase tracking-widest">
                 We are always open for a good conversation, write to us at <a href="mailto:hello@hooop.in" className="text-teal-600 hover:text-teal-800 transition-colors lowercase font-bold ml-1">hello@hooop.in</a>
             </p>
-            {/* Sitewide link block. Every page linking to every other page is what
-                gives a crawler a path through the site at all — before this, the
-                only route in was sitemap.xml, and half the site was never
-                fetched once. */}
+            {/* Only the pages the menus leave out. This used to list all twelve;
+                nine of them repeated the sidebar. */}
             <nav aria-label="Site" className="mt-10 pt-8 border-t border-gray-200/70 w-full max-w-3xl mx-auto flex flex-wrap justify-center gap-x-6 gap-y-3">
-                {NAV_ITEMS.map((item) => (
+                {NAV_ITEMS.filter((item) => item.footer).map((item) => (
                     <AppLink
                         key={item.id}
                         href={pathForSection(item.id)}
                         onNavigate={() => navigateTo(item.id)}
-                        className="text-gray-400 text-[10px] uppercase tracking-widest font-bold hover:text-teal-600 transition-colors no-underline"
+                        className="inline-flex items-center min-h-[44px] px-2 text-gray-500 text-xs uppercase tracking-widest font-bold hover:text-teal-600 transition-colors no-underline"
                     >
                         {item.label}
                     </AppLink>

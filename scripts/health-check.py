@@ -54,7 +54,7 @@ REDIRECTS = {
     "/thinking/era-of-green-media-buying": "/thinking/sustainable-media-planning-india",
 }
 
-MIN_INTERNAL_LINKS = 12   # sitewide footer nav; below this, linking has regressed
+MIN_INTERNAL_LINKS = 12   # sidebar, footer and homepage links; below this, linking has regressed
 MIN_POST_LINKS = 12       # /thinking must link to every post. 14 before the four
                           # marine posts were consolidated on 15 Aug 2026, 11 until
                           # the made-for-advertising post landed on 8 Oct 2026.

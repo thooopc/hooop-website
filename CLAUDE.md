@@ -38,7 +38,9 @@ Google's own URL inspection said it plainly: *"Referring page: None detected."*
 `AppLink` in `App.jsx` now renders a real `<a href>` and still navigates
 client-side; modified clicks fall through so open-in-new-tab works. It is used by
 the sidebar, both mobile navs, hero CTAs, blog cards, in-post CTAs, the offerings
-cards, and a sitewide footer link block so every page links to every other.
+cards, and the footer. The sidebar links the nine menu pages from every page; the
+footer carries only Research and Privacy (24 Dec 2026). The manifesto is linked
+from the homepage button only.
 
 **If you add a navigation control, use `AppLink`.** A `<button onClick>` is
 invisible to a crawler and silently undoes this.
