@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import HomeV2 from './HomeV2.jsx';
 import { Menu, X, ArrowRight, ArrowLeft, Globe, Shield, Zap, TrendingUp, FileText, Anchor, Linkedin, ExternalLink, Users, Coins, Briefcase, ScanLine, BarChart3, Download, AlertCircle, Check, Leaf, Info, Scale, BookOpen, ChevronDown, ChevronUp, Tag, ShieldCheck, Wind, Gavel, MicOff, Lock, HelpCircle, Eye, AlertTriangle, CheckCircle, Mail, Copy, RefreshCw, ShieldAlert, Search, UserX, Flag, Instagram, MapPin } from 'lucide-react';
 
 // ==========================================
@@ -2833,10 +2834,12 @@ const APP_SECTION_SEO = {
 // heading above them in the desktop sidebar so they read as a set rather than as
 // four more destinations.
 //
-// `hidden` only hides an item from the three top navs. The sitewide footer block
-// renders every item regardless, which is what keeps every page linked from
-// every other — see the crawlability note in CLAUDE.md. Do not make the footer
-// respect `hidden`.
+// `hidden` keeps an item out of the sidebar and both mobile navs. `footer` puts it
+// in the sitewide footer, which carries only the pages no menu reaches. The
+// sidebar is in the served HTML of every page, so it is what links the other nine
+// for crawlers. A hidden page needs `footer` or a link elsewhere, or nothing
+// points to it. The manifesto is neither, on Arvind's note: it is reached from
+// the "Read our manifesto" button on the homepage.
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'offerings', label: 'What We Do' },
@@ -2848,8 +2851,8 @@ const NAV_ITEMS = [
   { id: 'collective', label: 'Collective' },
   { id: 'contact', label: 'Contact' },
   { id: 'manifesto', label: 'Manifesto', hidden: true },
-  { id: 'research', label: 'Research', hidden: true },
-  { id: 'privacy', label: 'Privacy', hidden: true }
+  { id: 'research', label: 'Research', hidden: true, footer: true },
+  { id: 'privacy', label: 'Privacy', hidden: true, footer: true }
 ];
 
 // Turn a pathname into the section (and blog post, if any) it should render.
@@ -2880,10 +2883,6 @@ const App = React.forwardRef((props, ref) => {
 
   const [activeSection, setActiveSection] = useState(initialRoute.section);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // Which practice cards on the homepage are expanded. Collapsed copy stays in
-  // the markup and is toggled with display, so the crawler reads all four in
-  // full whatever a visitor has clicked.
-  const [openPractices, setOpenPractices] = useState([]);
   // Which sidebar nav groups are open. Seeded from the route, not from an effect,
   // so the group containing the page you are on is already open during the
   // build-time prerender as well as in the browser. Effects never run in
@@ -3090,257 +3089,24 @@ const App = React.forwardRef((props, ref) => {
         <div className="w-full flex-grow flex flex-col justify-center">
           
           {/* HOME */}
+{/* HOME: version 2, 26 Dec 2026. The page lives in HomeV2.jsx and
+    home-v2.css; see the notes at the top of both. The words that used to
+    drive the old homepage (SITE_CONTENT.hero, researchProof, homeExtras)
+    are left in place for now and no longer rendered here. */}
 {activeSection === 'home' && (
-<>
-            <section className="relative flex flex-col lg:flex-row items-center h-full min-h-screen animate-fade-in-up">
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-10 hidden xl:flex gap-6 pointer-events-none opacity-50">
-                  <VerticalPill height="h-96" className="w-24" />
-                  <VerticalPill height="h-64" className="w-24 mt-20" />
-              </div>
-              <div className="w-full lg:w-1/2 z-10 flex flex-col justify-center items-start space-y-10 pl-4 lg:pl-12">
-                <div className="flex flex-col">
-                    <span className="text-xs font-bold tracking-[0.3em] uppercase text-gray-400 mb-4">{SITE_CONTENT.brand.est}</span>
-                    {/* Two weights rather than one size: the full line at hero scale
-                        wrapped to six lines and pushed the CTAs off screen. */}
-                    <h1 className="text-[#313b4e] tracking-tight max-w-xl">
-                      <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[0.95]">
-                        {SITE_CONTENT.hero.titleLine1}
-                      </span>
-                      <span className="block mt-3 text-xl sm:text-2xl lg:text-[1.75rem] font-bold leading-snug text-transparent bg-clip-text bg-gradient-to-br from-gray-700 to-gray-500">
-                        {SITE_CONTENT.hero.titleLine2}
-                      </span>
-                    </h1>
-                </div>
-                <div className="space-y-4 max-w-md">
-                  <p className="text-lg lg:text-xl text-[#313b4e] leading-relaxed font-semibold">{SITE_CONTENT.hero.subtitle}</p>
-                  <p className="text-base text-gray-500 leading-relaxed font-medium">{SITE_CONTENT.hero.subtitleSupport}</p>
-                </div>
-
-                <div className="mt-4 space-y-6">
-                <div className="flex flex-wrap gap-4 sm:gap-6 items-center">
-
-  {/* Back to the manifesto, on Arvind's note. This pointed at /offerings when
-      nothing on the homepage said what we do; now the four practices sit
-      directly below and the scroll cue already goes there, so sending the
-      button to the same place was spending the strongest slot on a duplicate.
-      The hero now splits three ways with no overlap: what we believe here,
-      what we do on scroll, and a way to talk to us. */}
-  <AppLink href={pathForSection('manifesto')} onNavigate={() => navigateTo('manifesto')} className="no-underline">
-  <SoftCard
-    className="px-6 py-4 sm:px-8 flex items-center gap-3 text-black font-bold group cursor-pointer hover:scale-[1.02]"
-  >
-    <span>Read our manifesto</span>
-    <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform"/>
-  </SoftCard>
-  </AppLink>
-
-  {/* Two actions, not three. Three gave a first-time visitor a choice to make
-      before they knew what we sold. Sense and the Collective are both a click
-      away in the nav. */}
-  <AppLink href={pathForSection('contact')} onNavigate={() => navigateTo('contact')} className="no-underline">
-  <SoftCard
-    className="px-6 py-4 sm:px-8 flex items-center gap-3 text-gray-600 font-bold group cursor-pointer hover:text-teal-600 hover:scale-[1.02]"
-  >
-    <span>Start a conversation</span>
-    <Mail size={18} className="group-hover:scale-110 transition-transform"/>
-  </SoftCard>
-  </AppLink>
-</div>
-
-  <div className="flex items-center gap-2 text-gray-400">
-    <MapPin size={14} className="shrink-0" />
-    <span className="text-[11px] font-bold uppercase tracking-[0.2em]">
-      {SITE_CONTENT.brand.locations.join("  \u00b7  ")}
-    </span>
-  </div>
-</div>
-</div>
-                <div className="w-full lg:w-1/2 h-[50vh] lg:h-full flex items-center justify-center relative mt-12 lg:mt-0">
-                 <div className="relative w-[300px] h-[300px] lg:w-[500px] lg:h-[500px]">
-                     <div className="absolute inset-0 rounded-full border-[40px] border-[#E0E5EC] shadow-[20px_20px_60px_#bebebe,-20px_-20px_60px_#ffffff] flex items-center justify-center animate-float">
-                        <div className="w-full h-full rounded-full shadow-[inset_10px_10px_20px_#bebebe,inset_-10px_-10px_20px_#ffffff] flex items-center justify-center p-12">
-                             <HooopLogo className="w-full h-full object-contain opacity-90" />
-                        </div>
-                     </div>
-                     <SoftCard className="absolute -left-12 bottom-20 p-6 w-48 z-20" hoverEffect={false}>
-                        <div className="text-xs font-bold text-gray-400 uppercase mb-1">Focus</div>
-                        <div className="text-lg font-bold text-black">Sustainability</div>
-                     </SoftCard>
-                 </div>
-              </div>
-
-              {/* The hero is min-h-screen, so on most screens there is a stretch of
-                  empty ground under the CTAs and nothing telling anyone the page
-                  continues. This names what is below rather than being a bare
-                  chevron, so it is a signpost and not decoration, and it scrolls
-                  there on click. Honours prefers-reduced-motion. */}
-              <button
-                type="button"
-                onClick={() => document.getElementById('what-we-do')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 group flex flex-col items-center gap-2 focus:outline-none"
-                aria-label="Scroll to what we do"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 group-hover:text-gray-600 transition-colors">
-                  What we do
-                </span>
-                <span className="w-10 h-10 rounded-full bg-[#E0E5EC] shadow-[4px_4px_9px_#c8ccd3,-4px_-4px_9px_#ffffff] flex items-center justify-center text-gray-400 group-hover:text-teal-600 transition-colors animate-nudge">
-                  <ChevronDown size={18} />
-                </span>
-              </button>
-            </section>
-
-              {/* WHAT WE DO — the four practices, on the homepage.
-                  Until October 2026 not one of them appeared here: the services
-                  lived only on /offerings and a visitor had to guess that "What
-                  We Do" in the nav was where they were. Driven off
-                  SITE_CONTENT.offerings so there is still one source of truth.
-                  Placed above Partners and As Featured On deliberately — proof
-                  means nothing until the reader knows what is being proved. */}
-              <section id="what-we-do" className="py-20 border-t border-gray-200/50 scroll-mt-24">
-                <div className="max-w-6xl mx-auto px-4 lg:px-12">
-                  <h2 className="text-2xl lg:text-3xl font-black text-[#313b4e] mb-3">What we do</h2>
-                  <p className="text-gray-500 font-medium mb-10 max-w-2xl">
-                    Four practices. Most engagements start in one and draw on the others.
-                  </p>
-                  {/* Same shape as the research block, which is the one section
-                      Arvind says draws his eye: one large element per card, one
-                      short line under it. There the large element is a figure; here
-                      it is the practice name, because inventing a number for each
-                      practice would be making one up.
-
-                      Read more expands the full description and what the practice
-                      covers, so the detail is available without leaving the page.
-                      The expanded copy is always in the markup and toggled with
-                      display, so a crawler reads all of it. */}
-                  {/* A rail on a phone, a grid from md up. Stacked, these four
-                      cards ran to a screen and a half on a 375px viewport, which
-                      is what made the mobile site feel like the desktop one poured
-                      into a column. Each card is 82vw so the next one peeks and
-                      people know to swipe. */}
-                  <div className="flex md:grid md:grid-cols-2 gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory items-start no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0">
-                    {SITE_CONTENT.offerings.map((practice, idx) => {
-                      const open = openPractices.includes(idx);
-                      return (
-                        <SoftCard key={idx} className="p-7 w-[82vw] sm:w-[60vw] md:w-auto shrink-0 md:shrink snap-start flex flex-col gap-3" hoverEffect={false}>
-                          <h3 className="text-xl lg:text-2xl font-black text-[#313b4e] leading-tight">{practice.title}</h3>
-                          <p className="text-[15px] text-gray-500 leading-relaxed">{practice.outcome || practice.desc}</p>
-
-                          <div style={open ? undefined : { display: 'none' }} className="pt-1">
-                            <p className="text-sm text-gray-500 leading-relaxed mb-3">{practice.desc}</p>
-                            <ul className="space-y-1.5">
-                              {(practice.items || []).map((it) => (
-                                <li key={it} className="text-sm text-gray-500 flex items-start gap-2">
-                                  <span className="text-teal-600 mt-[2px] shrink-0">&middot;</span>
-                                  <span>{it}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => setOpenPractices(p => open ? p.filter(x => x !== idx) : [...p, idx])}
-                            aria-expanded={open}
-                            className="mt-auto pt-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-gray-400 hover:text-teal-600 transition-colors focus:outline-none self-start"
-                          >
-                            {open ? 'Show less' : 'Read more'}
-                            <ChevronDown size={13} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
-                          </button>
-                        </SoftCard>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-8">
-                    <AppLink
-                      href={pathForSection('offerings')}
-                      onNavigate={() => navigateTo('offerings')}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#313b4e] hover:text-teal-600 transition-colors no-underline"
-                    >
-                      See all four in detail
-                      <ArrowRight size={16} />
-                    </AppLink>
-                  </div>
-                </div>
-              </section>
-
-              {/* OUR RESEARCH — proof before the logos. Everything here is our own
-                  study and already public, so nothing in this block touches the rule
-                  that client results go in the emailed deck and never on the site. */}
-              <section className="py-20 border-t border-gray-200/50">
-                <div className="max-w-6xl mx-auto px-4 lg:px-12">
-                  <h3 className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-                    <span className="w-8 h-[1px] bg-gray-400"></span> {SITE_CONTENT.researchProof.eyebrow}
-                  </h3>
-                  <p className="text-xl lg:text-2xl font-bold text-[#313b4e] max-w-2xl mb-10 leading-snug">
-                    {SITE_CONTENT.researchProof.headline}
-                  </p>
-                  <div className="flex sm:grid sm:grid-cols-3 gap-5 mb-8 overflow-x-auto sm:overflow-visible snap-x snap-mandatory items-start no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
-                    {SITE_CONTENT.researchProof.stats.map((s) => (
-                      <SoftCard key={s.figure} className="p-6 w-[72vw] sm:w-auto shrink-0 sm:shrink snap-start flex flex-col gap-2" hoverEffect={false}>
-                        <span className="text-3xl lg:text-4xl font-black text-teal-600 leading-none">{s.figure}</span>
-                        <span className="text-sm text-gray-500 leading-relaxed">{s.line}</span>
-                      </SoftCard>
-                    ))}
-                  </div>
-                  <p className="text-xs text-gray-400 leading-relaxed max-w-3xl">
-                    {SITE_CONTENT.researchProof.credit}{" "}
-                    <span className="text-gray-500 font-semibold">{SITE_CONTENT.researchProof.coverage}</span>
-                  </p>
-                  <div className="mt-6">
-                    <AppLink
-                      href={pathForSection('research')}
-                      onNavigate={() => navigateTo('research')}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#313b4e] hover:text-teal-600 transition-colors no-underline"
-                    >
-                      {SITE_CONTENT.researchProof.linkLabel}
-                      <ArrowRight size={16} />
-                    </AppLink>
-                  </div>
-                </div>
-              </section>
-
-              <section className="py-20 border-t border-gray-200/50">
-                <div className="max-w-6xl mx-auto px-4 lg:px-12">
-
-                  {/* PARTNERS — single balanced row */}
-                  <h3 className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-                    <span className="w-8 h-[1px] bg-gray-400"></span> Our Partners
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-20">
-                    {SITE_CONTENT.homeExtras.partners.map((partner, idx) => (
-                      <a key={idx} href={partner.url} target="_blank" rel="noopener noreferrer"
-                         className="group rounded-2xl bg-white/50 border border-white/70 px-6 py-6 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                        <span className="font-bold text-gray-500 group-hover:text-teal-600 transition-colors tracking-wide">
-                          {partner.name}
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-
-                  {/* COVERAGE — headline-led list */}
-                  <h3 className="text-xs font-bold text-gray-400 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-                    <span className="w-8 h-[1px] bg-gray-400"></span> As Featured On
-                  </h3>
-                  {/* Outlet names only. Seven full headlines stacked here were 341
-                      words, more than half the reading on the page, and on a phone
-                      they were most of the scroll. The headline moves to the link
-                      title so it is still there on hover and still in the markup
-                      for a crawler; the link itself goes to the article. */}
-                  <div className="flex flex-wrap gap-3">
-                    {SITE_CONTENT.homeExtras.featured.map((feature, idx) => (
-                      <a key={idx} href={feature.url} target="_blank" rel="noopener noreferrer"
-                         title={feature.headline || feature.name}
-                         className="group inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#E0E5EC] shadow-[4px_4px_9px_#c8ccd3,-4px_-4px_9px_#ffffff] text-xs font-bold text-gray-500 hover:text-teal-600 transition-colors no-underline">
-                        {feature.name}
-                        <ExternalLink size={12} className="text-gray-300 group-hover:text-teal-500 shrink-0 transition-colors" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </section>
-          </>
+  <HomeV2
+    AppLink={AppLink}
+    pathFor={pathForSection}
+    go={navigateTo}
+    goPost={(slug) => {
+      const post = SITE_CONTENT.thinking.posts.find((p) => p.slug === slug);
+      if (!post) { navigateTo('thinking'); return; }
+      setActiveSection('thinking');
+      openBlogPost(post);
+    }}
+  />
 )}
-            
+
           {/* MANIFESTO SECTION */}
           {activeSection === 'manifesto' && (
             <section className="px-6 lg:px-32 py-24 min-h-screen flex flex-col justify-center animate-fade-in-up">
@@ -3832,17 +3598,15 @@ const App = React.forwardRef((props, ref) => {
             <p className="text-gray-400 text-xs font-medium uppercase tracking-widest">
                 We are always open for a good conversation, write to us at <a href="mailto:hello@hooop.in" className="text-teal-600 hover:text-teal-800 transition-colors lowercase font-bold ml-1">hello@hooop.in</a>
             </p>
-            {/* Sitewide link block. Every page linking to every other page is what
-                gives a crawler a path through the site at all — before this, the
-                only route in was sitemap.xml, and half the site was never
-                fetched once. */}
+            {/* Only the pages the menus leave out. This used to list all twelve;
+                nine of them repeated the sidebar. */}
             <nav aria-label="Site" className="mt-10 pt-8 border-t border-gray-200/70 w-full max-w-3xl mx-auto flex flex-wrap justify-center gap-x-6 gap-y-3">
-                {NAV_ITEMS.map((item) => (
+                {NAV_ITEMS.filter((item) => item.footer).map((item) => (
                     <AppLink
                         key={item.id}
                         href={pathForSection(item.id)}
                         onNavigate={() => navigateTo(item.id)}
-                        className="text-gray-400 text-[10px] uppercase tracking-widest font-bold hover:text-teal-600 transition-colors no-underline"
+                        className="inline-flex items-center min-h-[44px] px-2 text-gray-500 text-xs uppercase tracking-widest font-bold hover:text-teal-600 transition-colors no-underline"
                     >
                         {item.label}
                     </AppLink>
