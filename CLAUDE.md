@@ -39,8 +39,16 @@ Google's own URL inspection said it plainly: *"Referring page: None detected."*
 client-side; modified clicks fall through so open-in-new-tab works. It is used by
 the sidebar, both mobile navs, hero CTAs, blog cards, in-post CTAs, the offerings
 cards, and the footer. The sidebar links the nine menu pages from every page; the
-footer carries only Research and Privacy (24 Dec 2026). The manifesto is linked
-from the homepage button only.
+footer carries only Privacy (26 Dec 2026). The manifesto is linked from the
+homepage button only.
+
+**`/research` is gone (26 Dec 2026).** Arvind: "we only have one report for
+now". The page listed five reports with no files behind them, two of them
+carrying figures nobody could source ("500+ Indian D2C brands", "78% ... only
+12% buy"). It now 301s to `/thinking/how-indian-brands-verify-sustainability-claims`,
+the article on the one real report (Green Is the New Lie), via `vercel.json`.
+Do not confuse it with the homepage's own `id="research"` survey section or
+`SITE_CONTENT.researchProof`; both stay.
 
 **If you add a navigation control, use `AppLink`.** A `<button onClick>` is
 invisible to a crawler and silently undoes this.

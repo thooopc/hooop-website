@@ -36,9 +36,11 @@ const SITE_CONTENT = {
   // Proof that is unambiguously ours and already public: our own study, our own
   // sample, our own partners, covered by four trade titles. No client results
   // here — those stay in the emailed credentials deck.
-  // NB: not `research` — SITE_CONTENT already has a `research` key for the
-  // research page further down this object, and a duplicate key is silently
-  // won by the later one. That shipped a blank homepage once.
+  // NB: named researchProof, not `research`. A second `research` key once
+  // sat further down this object for the old /research page, and a duplicate
+  // key is silently won by the later one. That shipped a blank homepage once.
+  // The /research page was removed on 26 Dec 2026 (Arvind: "we only have one
+  // report for now"); /research now redirects to the article on that report.
   researchProof: {
     eyebrow: "Our research",
     headline: "We asked 150 Indian marketers how green claims actually get verified.",
@@ -654,19 +656,7 @@ const SITE_CONTENT = {
       desc: "Think of us like a lab. We are a collective of thinkers, technologists, communicators, creatives, designers, planners, and policy folks working to accelerate change.",
       iconType: "users"
     }
-  ],
-  research: {
-    title: "Research & Reports",
-    subtitle: "Intelligence for the modern sustainable marketing agency.",
-    intro: "Our reports combine rigorous data analysis with actionable insights on Circular Economy India, Sustainable Media, and Greenwashing in Marketing.",
-    reports: [
-        { title: "The State of Greenwashing in Marketing: India 2025", category: "Compliance", desc: "A comprehensive audit of 500+ Indian D2C brands. We analyze how greenwashing in marketing is evolving under new CCPA guidelines and what it means for your brand." },
-        { title: "Sustainable Marketing in India: The Consumer Paradox", category: "Consumer Behavior", desc: "Decoding the value-action gap. Why 78% of Indians want sustainable products but only 12% buy. A guide for sustainability marketing professionals." },
-        { title: "Circular Economy India: The Fashion Playbook", category: "Operations", desc: "Moving beyond recycling. Case studies on how shifting to a circular economy in India impacts the bottom line for mid-sized apparel brands." },
-        { title: "Sustainable Media: Decarbonizing Digital Ads", category: "Digital Impact", desc: "The unseen carbon footprint of your ad spend. Benchmarks and best practices for implementing a sustainable media strategy." },
-        { title: "The Future of the Sustainable Marketing Agency", category: "Industry Trends", desc: "How agencies are evolving from 'selling green' to 'designing growth'. What CMOs need to look for in their next partner." }
-    ]
-  }
+  ]
 };
 
 // ==========================================
@@ -2815,11 +2805,6 @@ const APP_SECTION_SEO = {
     description: "Essays on greenwashing, circular economy, climate finance, and India-UK ESG market entry from the HOOOP Collective.",
     path: "/thinking"
   },
-  research: {
-    title: "Research & Reports | HOOOP",
-    description: "Data-driven reports on greenwashing in Indian marketing, the sustainability consumer paradox, circular economy, and sustainable media.",
-    path: "/research"
-  },
   contact: {
     title: "Contact HOOOP | Sustainable Marketing & Growth Strategy",
     description: "Get in touch with the HOOOP Collective to talk climate innovation, ESG strategy, or brand credibility.",
@@ -2851,7 +2836,6 @@ const NAV_ITEMS = [
   { id: 'collective', label: 'Collective' },
   { id: 'contact', label: 'Contact' },
   { id: 'manifesto', label: 'Manifesto', hidden: true },
-  { id: 'research', label: 'Research', hidden: true, footer: true },
   { id: 'privacy', label: 'Privacy', hidden: true, footer: true }
 ];
 
@@ -2893,7 +2877,6 @@ const App = React.forwardRef((props, ref) => {
       return current?.group ? [current.group] : [];
     }
   );
-  const [showSenseTool, setShowSenseTool] = useState(false);
   const [senseTab, setSenseTab] = useState('analyzer');
   const [selectedPost, setSelectedPost] = useState(initialRoute.post); // New state for selected blog post
 
@@ -2962,7 +2945,6 @@ const App = React.forwardRef((props, ref) => {
       setActiveSection(next);
       setSelectedPost(null);
       setIsMenuOpen(false);
-      if (next !== "research") setShowSenseTool(false);
     });
 
     const path = next === "home" ? "/" : `/${next}`;
@@ -3163,7 +3145,7 @@ const App = React.forwardRef((props, ref) => {
                         </div>
 
                         <div className="mb-20">
-                            <div className="bg-gray-900 rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-xl group cursor-pointer" onClick={() => { setShowSenseTool(true); navigateTo('sense'); }}>
+                            <div className="bg-gray-900 rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden shadow-xl group cursor-pointer" onClick={() => navigateTo('sense')}>
                                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-green-500 to-transparent opacity-20 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3"></div>
                                 <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start md:items-center justify-between">
                                     <div>
@@ -3349,49 +3331,6 @@ const App = React.forwardRef((props, ref) => {
                          className="inline-flex items-center gap-2 bg-white text-gray-900 px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform">
                         <Mail size={18} /> hello@hooop.in
                       </a>
-                    </div>
-                </div>
-            </section>
-          )}
-
-          {/* RESEARCH SECTION */}
-          {activeSection === 'research' && (
-            <section className="relative min-h-screen py-24 animate-fade-in-up">
-                <div className="max-w-6xl mx-auto px-6">
-                    <div className="text-center mb-20">
-                        <h1 className="text-4xl lg:text-6xl font-black text-[#313b4e] mb-4">{SITE_CONTENT.research.title}</h1>
-                        <p className="text-lg text-gray-500 max-w-2xl mx-auto">{SITE_CONTENT.research.subtitle}</p>
-                        <p className="text-md text-gray-400 mt-2 max-w-2xl mx-auto">{SITE_CONTENT.research.intro}</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {SITE_CONTENT.research.reports.map((item, idx) => {
-                            const Icon = getIconComponent('chart');
-                            return (
-                            <SoftCard key={idx} className="p-8 flex flex-col justify-between h-80 group hover:-translate-y-2">
-                                <div>
-                                    <div className="flex justify-between items-start mb-6">
-                                        <div className="p-3 rounded-2xl bg-[#E0E5EC] shadow-[inset_3px_3px_6px_#bebebe,inset_-3px_-3px_6px_#ffffff]">
-                                            <Icon size={24} className="text-gray-600" />
-                                        </div>
-                                        <span className="text-xs font-bold uppercase tracking-widest text-teal-600 bg-teal-50 px-3 py-1 rounded-full">{item.category}</span>
-                                    </div>
-                                    <h2 className="text-xl font-bold text-gray-800 mb-4">{item.title}</h2>
-                                    <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-                                </div>
-                                {/* Was a "Download" label with no href and no handler, on all
-                                    five cards. There is no file behind these reports, so the
-                                    button was promising something that did not exist. It now
-                                    asks for the report by name. */}
-                                <a
-                                  href={`mailto:hello@hooop.in?subject=${encodeURIComponent('Report request: ' + item.title)}&body=${encodeURIComponent('Please could you send me ' + item.title + '.\n\nName:\nCompany:\n')}`}
-                                  className="mt-6 pt-6 border-t border-gray-200/50 flex items-center justify-between text-gray-400 group-hover:text-teal-600 transition-colors no-underline"
-                                >
-                                    <span className="text-xs font-bold uppercase tracking-widest">Request the report</span>
-                                    <Mail size={18} />
-                                </a>
-                            </SoftCard>
-                        )})}
                     </div>
                 </div>
             </section>

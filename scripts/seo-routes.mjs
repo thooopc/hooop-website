@@ -50,10 +50,6 @@ export const ROUTES = Object.fromEntries([
     title: "The Collective: Our Sustainability & Brand Strategy Team | HOOOP",
     description: "Meet the thinkers, technologists, communicators, and policy experts behind HOOOP's sustainable marketing and strategy work.",
   }],
-  ["/research", {
-    title: "Research & Reports | HOOOP",
-    description: "Data-driven reports on greenwashing in Indian marketing, the sustainability consumer paradox, circular economy, and sustainable media.",
-  }],
   ["/contact", {
     title: "Contact HOOOP | Sustainable Marketing & Growth Strategy",
     description: "Get in touch with the HOOOP Collective to talk climate innovation, ESG strategy, or brand credibility.",

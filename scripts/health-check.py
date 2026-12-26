@@ -36,7 +36,6 @@ PAGES = {
     "/prvaah": "Prvaah",
     "/esg-media-index": "ESG Media Index",
     "/thinking": "Our Thinking",
-    "/research": "Research",
     "/contact": "Talk",
     "/manifesto": "Manifesto",
     "/privacy": "Privacy",
@@ -51,6 +50,7 @@ REDIRECTS = {
     "/thinking/financing-blue-economy-marine-conservation-venture-capital": "/thinking/marine-circularity-india",
     "/thinking/scaling-seaweed-marine-biomaterials-plastic-alternatives": "/thinking/marine-circularity-india",
     "/what-we-do": "/offerings",
+    "/research": "/thinking/how-indian-brands-verify-sustainability-claims",
     "/thinking/era-of-green-media-buying": "/thinking/sustainable-media-planning-india",
 }
 
