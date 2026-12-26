@@ -10,7 +10,8 @@
    Colour changes from the design file, for contrast on #E0E5EC (WCAG AA):
    - muted headline half and idle numbers #7f899c (2.78:1) to #6b7280 (3.82:1,
      passes for large text)
-   - small grey text (13 to 14px) from --quiet (3.82:1) to --quiet-d (4.71:1) */
+   - small grey text (13 to 14px) from --quiet (3.82:1) to --quiet-d (4.71:1)
+   - the big 35% in --teal-d (4.58:1); --teal was 2.96:1. The bars keep --teal. */
 
 .hp2{
   container:hp / inline-size;
@@ -74,7 +75,7 @@
 /* how claims are checked */
 .hp2 .chk{position:relative;margin-top:136px}
 .hp2 .brk{position:absolute;right:0;bottom:calc(100% + 12px);width:35%;padding:0 0 14px;border-bottom:3px solid var(--teal);display:flex;align-items:flex-end;gap:16px}
-.hp2 .brk b{font-size:84px;font-weight:900;line-height:.82;letter-spacing:-.05em;color:var(--teal)}
+.hp2 .brk b{font-size:84px;font-weight:900;line-height:.82;letter-spacing:-.05em;color:var(--teal-d)}
 .hp2 .brk span{font-size:15px;font-weight:600;line-height:1.35;color:var(--head)}
 .hp2 .bar{display:flex;gap:4px}
 .hp2 .bar li{flex:var(--v) 1 0;min-width:0;font-size:14px;color:var(--body);line-height:1.35}
