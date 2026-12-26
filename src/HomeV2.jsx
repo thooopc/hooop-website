@@ -318,7 +318,9 @@ export default function HomeV2({ AppLink, go, goPost, pathFor }) {
         <div className="w">
           <h2>Better options only win when people choose them.</h2>
           <div className="cta">
-            <a className="btn dark" href="mailto:hello@hooop.in">Write to hello@hooop.in</a>
+            {/* "Write to us", not the address: the sitewide footer line just below
+                already says hello@hooop.in, and Arvind asked for it once (26 Dec). */}
+            <a className="btn dark" href="mailto:hello@hooop.in">Write to us</a>
             <button type="button" className="btn soft-b" aria-haspopup="dialog" onClick={openManifesto}>Read our manifesto</button>
           </div>
           {/* Research and Privacy are in the sitewide footer just below, so they
