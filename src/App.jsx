@@ -1522,16 +1522,58 @@ const PrivacyView = () => {
   );
 };
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const SenseConsentModal = ({ onGranted, onCancel }) => {
   const [email, setEmail] = useState("");
   const [checked, setChecked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
+  // Keyboard and focus, fixed after the Dec 2026 UX audit. Until then focus
+  // stayed on the button behind the overlay, Escape did nothing, Tab walked
+  // out of the dialog into the page underneath, and closing dropped focus on
+  // <body>. Now: focus lands on the email field, Tab cycles inside the dialog,
+  // Escape cancels, and focus goes back to whatever opened the dialog.
+  //
+  // onCancel is an inline arrow in the parent, so it is a new function every
+  // render. Held in a ref so this effect runs once and never re-steals focus.
+  const dialogRef = useRef(null);
+  const emailRef = useRef(null);
+  const cancelRef = useRef(onCancel);
+  cancelRef.current = onCancel;
+  useEffect(() => {
+    const opener = document.activeElement;
+    emailRef.current?.focus();
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); cancelRef.current(); return; }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const f = [...dialogRef.current.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')];
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      // After a successful unlock the opening button is gone from the page,
+      // so only hand focus back if it still exists.
+      if (opener && opener.isConnected && typeof opener.focus === "function") opener.focus();
+    };
+  }, []);
+
+  // Validate when the visitor leaves the field, not only on submit, and clear
+  // the moment they start correcting it. Empty is not an error until submit.
+  const onEmailBlur = () => {
+    if (email && !EMAIL_RE.test(email)) setError("Please enter a valid email address.");
+  };
+
   const submit = async () => {
     setError("");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!EMAIL_RE.test(email)) {
       setError("Please enter a valid email address.");
+      emailRef.current?.focus();
       return;
     }
     if (!checked) {
@@ -1566,34 +1608,49 @@ const SenseConsentModal = ({ onGranted, onCancel }) => {
   // for position:fixed and push this dialog off-viewport.
   return createPortal(
     <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="consent-title">
-      <div className="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl my-auto">
-        <h2 id="consent-title" className="text-xl font-bold text-gray-900 mb-3">Before you run the check</h2>
+      <div ref={dialogRef} className="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl my-auto">
+        {/* Was "Before you run the check". The modal now opens after the
+            result, so the heading names what the email unlocks. The two
+            purposes below are unchanged, which is why CONSENT_NOTICE_VERSION
+            stays as it is. Wording by Kahlo: "change", never "fix". */}
+        <h2 id="consent-title" className="text-xl font-bold text-gray-900 mb-3">See what to change</h2>
         <p className="text-sm text-gray-600 mb-3">We'd like your email address so we can:</p>
         <ul className="text-sm text-gray-600 mb-5 list-disc pl-5 space-y-1">
           <li>follow up about your results or HOOOP's services, and</li>
           <li>understand how Sense is used, so we can improve it.</li>
         </ul>
+        {/* A visible label: the placeholder alone vanished the moment anyone
+            typed, and screen readers had no name for the field. The
+            placeholder now only shows the format. */}
+        <label htmlFor="consent-email" className="block text-xs font-bold text-gray-700 mb-1.5">Email address</label>
         <input
+          id="consent-email"
+          ref={emailRef}
           type="email"
+          autoComplete="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => { setEmail(e.target.value); if (error) setError(""); }}
+          onBlur={onEmailBlur}
           placeholder="you@company.com"
-          className="soft-input w-full p-4 text-sm text-gray-700 outline-none mb-4 rounded-xl"
+          aria-invalid={error === "Please enter a valid email address." ? "true" : undefined}
+          aria-describedby={error ? "consent-error" : undefined}
+          className="soft-input w-full p-4 text-sm text-gray-700 outline-none focus-visible:ring-2 focus-visible:ring-gray-500 mb-4 rounded-xl"
         />
         <label className="flex gap-3 items-start text-xs text-gray-600 mb-4 cursor-pointer">
-          <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 shrink-0" />
+          <input type="checkbox" checked={checked} onChange={(e) => { setChecked(e.target.checked); if (error) setError(""); }} className="mt-0.5 shrink-0 w-4 h-4" />
           <span>
             I agree to HOOOP collecting my email for the two purposes above, as described in the{" "}
             <a href="/privacy" target="_blank" rel="noreferrer" className="underline font-bold text-gray-900">privacy notice</a>.
             I can withdraw this consent at any time.
           </span>
         </label>
-        {error && <p className="text-xs font-bold text-red-500 mb-3 flex items-center gap-1"><AlertTriangle size={12} /> {error}</p>}
+        {error && <p id="consent-error" role="alert" className="text-xs font-bold text-red-600 mb-3 flex items-center gap-1"><AlertTriangle size={12} /> {error}</p>}
+        {/* py-3 rather than py-2.5: at text-sm that is the 44px tap floor. */}
         <div className="flex gap-3 justify-end">
-          <button type="button" onClick={onCancel} className="px-5 py-2.5 rounded-full text-sm font-bold text-gray-500 hover:text-gray-800 transition-colors">
+          <button type="button" onClick={onCancel} className="px-5 py-3 rounded-full text-sm font-bold text-gray-600 hover:text-gray-900 transition-colors focus-visible:ring-2 focus-visible:ring-gray-500 outline-none">
             Cancel
           </button>
-          <button type="button" onClick={submit} disabled={submitting} className="soft-btn-primary px-6 py-2.5 rounded-full text-sm font-bold disabled:opacity-60">
+          <button type="button" onClick={submit} disabled={submitting} className="soft-btn-primary px-6 py-3 rounded-full text-sm font-bold disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-gray-500 focus-visible:ring-offset-2 outline-none">
             {submitting ? "Saving…" : "Agree & continue"}
           </button>
         </div>
@@ -1625,6 +1682,20 @@ const SenseAnalysisView = () => {
     const [result, setResult] = useState(null);
     const [error, setError] = useState("");
     const [showConsent, setShowConsent] = useState(false);
+    // Result first, fixes behind the email. Until Nov 2026 the email was asked
+    // for before the first check, so a visitor gave us their address before
+    // seeing anything Sense could do. Now everyone gets the check, the risk
+    // level and the list of flags. The email unlocks the part a marketer
+    // actually needs: what to change, and which rule it answers to.
+    //
+    // Read in an effect, not in render: there is no window during the
+    // build-time prerender.
+    const [unlocked, setUnlocked] = useState(false);
+    useEffect(() => {
+      try {
+        setUnlocked(window.localStorage.getItem(SENSE_CONSENT_KEY) === "true");
+      } catch (e) { /* storage blocked: stays locked, the modal still works */ }
+    }, []);
 
     const requestAnalyze = () => {
       if (!text.trim()) {
@@ -1632,14 +1703,15 @@ const SenseAnalysisView = () => {
         setResult(null);
         return;
       }
-      if (window.localStorage.getItem(SENSE_CONSENT_KEY) === "true") {
-        analyze();
-        return;
-      }
-      // Top of the funnel: someone wrote a claim and hit the gate. The ratio of
-      // this to sense_consent_submitted is what says whether the gate is
-      // costing us more than it collects.
-      track("sense_consent_shown");
+      analyze();
+    };
+
+    const requestUnlock = () => {
+      // Funnel top, now measured after the visitor has seen value rather than
+      // before. `gate` separates this series from the old before-the-check
+      // one, so the two shown/submitted ratios can be compared rather than
+      // blended.
+      track("sense_consent_shown", { gate: "after_result", issues_found: result ? result.length : 0 });
       setShowConsent(true);
     };
 
@@ -1715,7 +1787,7 @@ Greenwashing Tool
 <span className="text-gray-400">Does your Sustainability Messaging Make Sense</span>
 </h1>
                    <p className="text-gray-500 text-sm md:text-base font-medium mb-6 leading-relaxed">
-Sense is a greenwashing checker for climate language and ESG messaging. It flags wording that tends to attract regulatory attention, so you can rethink it before you publish rather than after someone else does. It's a guiding light, not a verdict — and we're still learning where the lines fall too. These rules are new for all of us.
+Sense is a greenwashing checker for climate language and ESG messaging. It flags wording that tends to attract regulatory attention, so you can rethink it before you publish rather than after someone else does. It's a guiding light, not a verdict, and we're still learning where the lines fall too. These rules are new for all of us.
 </p>
                     {/* Was four white pills, each with the same green shield-check.
                         Four identical trust badges is the most generic pattern on the
@@ -1782,13 +1854,14 @@ Sense is a greenwashing checker for climate language and ESG messaging. It flags
             </div>
 
             <p className="text-[10px] text-gray-400 mb-8 pl-1">
-                We'll ask for your email once before your first check. See our{" "}
+                {/* Kahlo's wording, Nov 2026. Free first, the ask second. */}
+                The check is free. We ask for your email only if you want to see what to change. See our{" "}
                 <a href="/privacy" className="underline hover:text-gray-600">privacy notice</a>.
             </p>
 
             {showConsent && (
                 <SenseConsentModal
-                    onGranted={() => { setShowConsent(false); analyze(); }}
+                    onGranted={() => { setShowConsent(false); setUnlocked(true); }}
                     onCancel={() => setShowConsent(false)}
                 />
             )}
@@ -1853,17 +1926,48 @@ Sense is a greenwashing checker for climate language and ESG messaging. It flags
                             </div>
                             {result.map((item, i) => (
                                 <div key={i} className="soft-card p-6 transition-all hover:scale-[1.01]">
-                                    <div className="flex flex-col md:flex-row md:items-center justify-between mb-3 gap-2">
-                                        <div className="flex items-center gap-3">
-                                            <AlertCircle className="text-red-400 shrink-0" size={18} />
-                                            <h4 className="font-bold text-base text-gray-900">{item.category}</h4>
-                                        </div>
-                                            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wide bg-gray-100 px-2 py-1 rounded self-start md:self-auto">{item.category}</span>
+                                    {/* The grey pill beside the heading printed
+                                        item.category a second time, word for
+                                        word. Removed. */}
+                                    <div className={`flex items-center gap-3 ${unlocked ? "mb-3" : ""}`}>
+                                        <AlertCircle className="text-red-400 shrink-0" size={18} />
+                                        <h4 className="font-bold text-base text-gray-900">{item.category}</h4>
                                     </div>
-                                    <p className="text-gray-500 pl-0 md:pl-8 leading-relaxed text-sm"><span className="font-bold text-gray-700">Rethink this:</span> {item.tip}</p>
+                                    {/* The fix and the rule it answers to are
+                                        what the email unlocks. Not rendered at
+                                        all while locked, rather than blurred:
+                                        blurred text is still read aloud by a
+                                        screen reader, and still in the page. */}
+                                    {unlocked && (
+                                      <>
+                                        <p className="text-gray-500 pl-0 md:pl-8 leading-relaxed text-sm"><span className="font-bold text-gray-700">Rethink this:</span> {item.tip}</p>
                                         {item.reference && (<p className="pl-0 md:pl-8 mt-3 text-[10px] text-gray-400 flex items-center gap-1"><BookOpen size={10} /> Ref: {item.reference}</p>)}
+                                      </>
+                                    )}
                                 </div>
                             ))}
+                            {!unlocked && (
+                                <div className="soft-card p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-5 justify-between">
+                                    <div className="flex items-start gap-3">
+                                        <Lock className="text-gray-400 shrink-0 mt-0.5" size={18} />
+                                        <div>
+                                            {/* Kahlo's wording. "Change", not "fix": the tool is a
+                                                guiding light, not a verdict, and "fix" says the
+                                                visitor broke something. No count in the heading,
+                                                so there is no singular/plural branch to get wrong.
+                                                "What each one needs" rather than a promise of
+                                                rewrites, because the tips are guidance, not
+                                                replacement wording. On a tool that catches
+                                                overclaiming, the panel must not overclaim. */}
+                                            <p className="font-bold text-gray-900 text-base">What to change, flag by flag</p>
+                                            <p className="text-sm text-gray-500 mt-1 leading-relaxed">What each one needs, and the CCPA or ASCI rule behind it.</p>
+                                        </div>
+                                    </div>
+                                    <button type="button" onClick={requestUnlock} className="soft-btn-primary px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 self-start md:self-auto shrink-0">
+                                        Show me what to change <ArrowRight size={16} />
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>
@@ -2829,7 +2933,10 @@ const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'offerings', label: 'What We Do' },
   { id: 'sense', label: 'Sense', group: 'Tools' },
-  { id: 'greenwashing', label: 'Greenwashing', group: 'Tools' },
+  // "Greenwashing" beside "Sense" under Tools left people unsure which to click
+  // first: one is the checker, the other is the reading. Kahlo cleared
+  // "Guide", Nov 2026; her alternative was "Greenwashing 101".
+  { id: 'greenwashing', label: 'Greenwashing Guide', group: 'Tools' },
   { id: 'esg-media-index', label: 'Media Index', group: 'Tools' },
   { id: 'prvaah', label: 'Prvaah', group: 'Tools' },
   { id: 'thinking', label: 'Our Thinking' },
