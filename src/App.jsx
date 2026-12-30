@@ -177,7 +177,7 @@ const SITE_CONTENT = {
             { heading: "What we do not know" },
             "We do not know the timeline. Enforcement on green claims in India has been slower and far less public than on food, and we have no basis for saying when that changes.",
             "We are also not certain the approach transfers cleanly. Food claims are largely verifiable from the product itself; environmental claims usually are not. That may mean enforcement lands differently rather than simply later.",
-            "There is a risk in the other direction too. Our own survey found roughly a third of Indian sustainability claims go out with no independent check. But some companies with good work to show say nothing at all, for fear of scrutiny. A crackdown that pushes more brands into silence is not a good outcome either.",
+            "There is a risk in the other direction too. Our own survey found roughly a third of Indian sustainability claims go out with no independent check. But some companies doing good work say nothing at all. A crackdown that pushes more brands into silence is not a good outcome either.",
             { heading: "Where we have got to" },
             "The food industry is getting a live demonstration of what happens when a claim outruns its evidence. The words are the same. The regulations rhyme. The main difference is that green claims have not had their turn yet.",
             "The next decade of marketing will not belong to brands with the loudest sustainability stories. It will belong to the ones that can demonstrate them.",
@@ -201,7 +201,7 @@ const SITE_CONTENT = {
             "An internal assessment is not nothing. Someone looked. But it is the same organisation marking its own homework, and under India's current rules that is no longer a defensible position if a claim is challenged.",
             { heading: "This is usually process, not intent" },
             "It would be easy to read thirty-five per cent as evidence that a third of Indian brands are deliberately misleading people. We do not think that is what is happening, and the rest of the data does not support it either.",
-            "Some companies with good work to show hold back from talking about it. The industry has started calling this greenhushing. These are not bad actors. They are teams who are doing real work and are frightened of being picked apart for the parts they have not solved yet.",
+            "Some companies with strong credentials hold back from talking about them. The industry calls this greenhushing. These are not bad actors. They are teams who are doing real work and are frightened of being picked apart for the parts they have not solved yet.",
             "The most common barrier cited was not cost or cynicism. It was data. Marketers are asked to make claims about supply chains they cannot see into, using figures that sit with procurement, or with a supplier, or nowhere at all. The claim goes out because a campaign has a deadline and the substantiation does not have an owner.",
             "That is a process problem. Process problems are fixable, which is the more useful way to look at this.",
             { heading: "What changed, and why it matters now" },
@@ -2574,7 +2574,7 @@ const GreenwashingView = ({ navigateTo }) => {
                             frontIcon={Eye} 
                             color="#EF4444"
                             backStat="Silence"
-                            backText="Some companies with good work to show stay quiet to avoid criticism. It's called greenhushing."
+                            backText="Some companies with real credentials stay quiet rather than be picked apart."
                         />
                         <FlipCard 
                             frontTitle="Uncertainty" 
