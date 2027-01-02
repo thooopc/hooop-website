@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import HomeV2 from './HomeV2.jsx';
+import ComingToIndia from './ComingToIndia.jsx';
 import { Menu, X, ArrowRight, ArrowLeft, Globe, Shield, Zap, TrendingUp, FileText, Anchor, Linkedin, ExternalLink, Users, Coins, Briefcase, ScanLine, BarChart3, Download, AlertCircle, Check, Leaf, Info, Scale, BookOpen, ChevronDown, ChevronUp, Tag, ShieldCheck, Wind, Gavel, MicOff, Lock, HelpCircle, Eye, AlertTriangle, CheckCircle, Mail, Copy, RefreshCw, ShieldAlert, Search, UserX, Flag, Instagram, MapPin } from 'lucide-react';
 
 // ==========================================
@@ -2893,6 +2894,11 @@ const APP_SECTION_SEO = {
       "description": "Guides enterprises across India, EU, and the UK in ESG compliance and responsible expansion."
     }
   },
+  "coming-to-india": {
+    title: "Coming to India? Understand the market, grow your brand | HOOOP",
+    description: "Thinking of bringing your brand to India? We help you understand what people aspire to, love and buy, then build the marketing blueprint to grow.",
+    path: "/coming-to-india"
+  },
   offerings: {
     title: "What We Do: Sustainable Marketing, Media & ESG Consulting | HOOOP",
     description: "Marketing-led consulting, ESG media planning and measurement, policy and stakeholder engagement, and market access for climate and circular businesses in India.",
@@ -2942,6 +2948,9 @@ const NAV_ITEMS = [
   { id: 'collective', label: 'Collective' },
   { id: 'contact', label: 'Contact' },
   { id: 'manifesto', label: 'Manifesto', hidden: true },
+  // A landing page for businesses outside India: linked from the footer, not
+  // the menus.
+  { id: 'coming-to-india', label: 'Coming to India', hidden: true, footer: true },
   { id: 'privacy', label: 'Privacy', hidden: true, footer: true }
 ];
 
@@ -3194,6 +3203,10 @@ const App = React.forwardRef((props, ref) => {
     }}
   />
 )}
+
+          {activeSection === 'coming-to-india' && (
+            <ComingToIndia AppLink={AppLink} pathFor={pathForSection} go={navigateTo} />
+          )}
 
           {/* MANIFESTO SECTION */}
           {activeSection === 'manifesto' && (
@@ -3640,9 +3653,12 @@ const App = React.forwardRef((props, ref) => {
                     <Instagram size={20} />
                 </a>
             </div>
+            {/* /coming-to-india closes on this same line, so it is not said twice there. */}
+            {activeSection !== 'coming-to-india' && (
             <p className="text-gray-400 text-xs font-medium uppercase tracking-widest">
                 We are always open for a good conversation, write to us at <a href="mailto:hello@hooop.in" className="text-teal-600 hover:text-teal-800 transition-colors lowercase font-bold ml-1">hello@hooop.in</a>
             </p>
+            )}
             {/* Only the pages the menus leave out. This used to list all twelve;
                 nine of them repeated the sidebar. */}
             <nav aria-label="Site" className="mt-10 pt-8 border-t border-gray-200/70 w-full max-w-3xl mx-auto flex flex-wrap justify-center gap-x-6 gap-y-3">

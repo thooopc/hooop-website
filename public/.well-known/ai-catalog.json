@@ -148,6 +148,24 @@
         "list every page on hooop.in"
       ],
       "updatedAt": "2026-10-08T00:00:00Z"
+    },
+    {
+      "identifier": "urn:ai:hooop.in:knowledge:coming-to-india",
+      "displayName": "Coming to India",
+      "type": "application/json",
+      "url": "https://www.hooop.in/knowledge/coming-to-india.json",
+      "description": "What HOOOP does for a business outside India that is entering the Indian market.",
+      "tags": [
+        "india",
+        "market entry",
+        "brand launch"
+      ],
+      "representativeQueries": [
+        "who can help us launch our brand in India",
+        "what does it cost to market a new brand in India",
+        "marketing partner for a UK brand launching in India"
+      ],
+      "updatedAt": "2027-01-02T00:00:00Z"
     }
   ]
 }

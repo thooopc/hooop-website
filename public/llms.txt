@@ -45,6 +45,12 @@ Building brands and businesses through marketing-led interventions that make sus
 - [Manifesto](https://www.hooop.in/manifesto): HOOOP's philosophy and principles.
 - [Contact](https://www.hooop.in/contact): Contact information and enquiries.
 
+## Coming to India
+
+For a business outside India that is entering the Indian market. HOOOP is marketing-led. It interviews shoppers and brings back work from the field, to show what people aspire to, what drives love for a brand and what drives purchase. It then builds the growth blueprint: who will buy, what to charge, what to spend on marketing, what to say and who to work with. It helps launch and builds a marketing team and system the business owns. Based in Mumbai, Delhi and Goa, with UK partners. Sustainability is its deepest specialism.
+
+- [Coming to India](https://www.hooop.in/coming-to-india): what we do for a business entering India, and common questions.
+
 ## Machine-readable resources
 
 - [Resource catalogue](https://www.hooop.in/.well-known/ai-catalog.json): Agentic Resource Discovery manifest listing everything below.

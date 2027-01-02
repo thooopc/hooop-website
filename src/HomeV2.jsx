@@ -82,7 +82,7 @@ const jump = (e, id) => {
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 };
 
-const Down = ({ to, label }) => (
+export const Down = ({ to, label }) => (
   <div className="scrollto">
     <a className="sdown" href={`#${to}`} onClick={(e) => jump(e, to)} aria-label={label}><Arrow /></a>
   </div>

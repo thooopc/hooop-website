@@ -38,6 +38,10 @@ export const ROUTES = Object.fromEntries([
     title: "Prvaah: India, UK & EU ESG Market Entry Program | HOOOP",
     description: "Prvaah guides enterprises across India, the EU, and the UK through ESG compliance, funding readiness, and responsible market expansion.",
   }],
+  ["/coming-to-india", {
+    title: "Coming to India? Understand the market, grow your brand | HOOOP",
+    description: "Thinking of bringing your brand to India? We help you understand what people aspire to, love and buy, then build the marketing blueprint to grow.",
+  }],
   ["/offerings", {
     title: "What We Do: Sustainable Marketing, Media & ESG Consulting | HOOOP",
     description: "Marketing-led consulting, ESG media planning and measurement, policy and stakeholder engagement, and market access for climate and circular businesses in India.",

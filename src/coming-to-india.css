@@ -1,0 +1,108 @@
+/* Extras for /coming-to-india. Tokens, type, buttons, .hero, .band, .close and
+   the down arrows come from home-v2.css. Everything here is scoped to .hp2.ci,
+   and layout follows the column width (container "hp"), not the window. */
+
+.hp2.ci h1 em{display:block;font-style:normal}
+.hp2.ci h2{text-wrap:balance}
+.hp2.ci ol{list-style:none;margin:0;padding:0}
+.hp2.ci dl,.hp2.ci dd{margin:0}
+.hp2.ci .para{font-size:17px;color:var(--body);max-width:46ch;margin-top:18px}
+
+/* two ends of one route: deliberately a little off true */
+.hp2.ci .rings{position:relative;width:100%;max-width:440px;aspect-ratio:1.6;margin:0 auto}
+.hp2.ci .rings i{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;display:block}
+.hp2.ci .rings .a{left:0;top:0;box-shadow:var(--raise);transform:rotate(-2deg)}
+.hp2.ci .rings .b{right:0;top:3%;background:var(--teal-soft);box-shadow:inset 0 0 0 1px rgba(13,148,136,.3)}
+.hp2.ci .rings span{position:absolute;top:47%;transform:translateY(-50%);font-weight:800;font-size:16px;line-height:1.25;color:var(--head)}
+.hp2.ci .rings .l{left:7%}
+.hp2.ci .rings .r{right:9%;text-align:right}
+.hp2.ci .rings img{position:absolute;left:50%;top:48%;height:52px;width:auto;transform:translate(-50%,-50%) rotate(3deg)}
+
+/* understand India */
+.hp2.ci .know{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;align-items:start;margin-top:44px}
+.hp2.ci .know li:nth-child(2){margin-top:30px}
+.hp2.ci .know li:nth-child(3){margin-top:8px}
+.hp2.ci .know h3{font-size:46px;font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--teal-d);text-wrap:balance}
+.hp2.ci .know p{font-size:17px;color:var(--body);margin-top:10px;max-width:34ch}
+.hp2.ci .panel{margin-top:34px;border-radius:30px;box-shadow:var(--press);padding:44px 56px}
+.hp2.ci .panel .big{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.3;color:var(--head);max-width:32ch}
+.hp2.ci .panel .small{font-size:16px;color:var(--body);margin-top:14px;max-width:52ch}
+
+/* experience */
+.hp2.ci .years{margin-top:30px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hp2.ci .years b{font-size:180px;font-weight:900;letter-spacing:-.065em;line-height:.82;color:var(--teal-d)}
+.hp2.ci .years span{font-size:19px;font-weight:700;color:var(--head);line-height:1.3;max-width:15ch;padding-bottom:4px}
+.hp2.ci .cats{margin-top:38px;columns:2;column-gap:56px}
+.hp2.ci .cats div{break-inside:avoid;padding:15px 0;border-top:1px solid var(--line)}
+.hp2.ci .cats dt{font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--head);line-height:1.2}
+.hp2.ci .cats dd{margin-top:3px;font-size:16px;color:var(--body)}
+.hp2.ci .note{margin-top:22px;max-width:70ch;font-family:Merriweather,Georgia,serif;font-style:italic;font-weight:300;font-size:13.5px;line-height:1.7;color:var(--quiet-d)}
+
+/* lists: rows, not cards */
+.hp2.ci .list{margin-top:44px;border-bottom:1px solid var(--line)}
+.hp2.ci .list li{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+.hp2.ci .list h3{font-size:28px;font-weight:900}
+.hp2.ci .list p{font-size:17px;color:var(--body)}
+.hp2.ci .verdict{margin-top:30px;font-size:42px;font-weight:900;letter-spacing:-.035em;line-height:1.1;color:var(--head);max-width:22ch}
+.hp2.ci .verdict span{color:var(--teal-d)}
+
+/* UK partners */
+.hp2.ci .uk{margin-top:34px;display:grid;grid-template-columns:1fr 1.15fr;gap:56px}
+.hp2.ci .uk li{border-top:2px solid var(--teal);padding-top:16px}
+.hp2.ci .uk h3{font-size:30px;font-weight:900}
+.hp2.ci .uk p{font-size:17px;color:var(--body);margin-top:8px;max-width:42ch}
+.hp2.ci .uk .inl{color:var(--teal-d);font-weight:600;text-underline-offset:3px}
+
+/* people */
+.hp2.ci .people{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px}
+.hp2.ci .people li{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}
+.hp2.ci .people img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 22%;box-shadow:var(--raise-sm)}
+.hp2.ci .people h3{font-size:20px;font-weight:800}
+.hp2.ci .people p{font-size:15px;color:var(--body);line-height:1.45;margin-top:3px}
+.hp2.ci #people .more-l{margin-top:20px}
+
+/* how we work: the one dark band */
+.hp2.ci .ways{background:var(--head);color:#fff;padding:80px 0;margin-top:30px}
+.hp2.ci .ways h2{color:#fff}
+.hp2.ci .ways h2 span{color:#aab6c8}
+.hp2.ci .ways ul{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.hp2.ci .ways li{border-top:2px solid var(--teal);padding-top:14px}
+.hp2.ci .ways h3{color:#fff;font-size:22px;font-weight:800}
+.hp2.ci .ways p{color:#d5dce6;font-size:16px;margin-top:8px;max-width:40ch}
+
+/* questions */
+.hp2.ci .faq{margin-top:30px;border-bottom:1px solid var(--line);max-width:760px}
+.hp2.ci .faq details{border-top:1px solid var(--line)}
+.hp2.ci .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:58px;padding:12px 0;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--head);line-height:1.3}
+.hp2.ci .faq summary::-webkit-details-marker{display:none}
+.hp2.ci .faq summary::after{content:"+";font-size:26px;font-weight:400;color:var(--teal-d)}
+.hp2.ci .faq details[open] summary::after{content:"\2212"}
+.hp2.ci .faq p{font-size:16px;color:var(--body);padding-bottom:18px;max-width:58ch}
+
+.hp2.ci .close .para{position:relative;margin-top:18px;font-size:20px}
+
+@container hp (min-width:901px) and (max-width:1120px){
+  .hp2.ci .years b{font-size:150px}
+  .hp2.ci .know h3{font-size:36px}
+}
+
+@container hp (max-width:900px){
+  .hp2.ci .rings{margin-top:0}
+  .hp2.ci .know{grid-template-columns:1fr;gap:28px;margin-top:30px}
+  .hp2.ci .know li:nth-child(2){margin-top:0;padding-left:28px}
+  .hp2.ci .know li:nth-child(3){margin-top:0;padding-left:10px}
+  .hp2.ci .know h3{font-size:34px}
+  .hp2.ci .panel{padding:28px 24px;margin-top:28px}
+  .hp2.ci .panel .big{font-size:21px}
+  .hp2.ci .years b{font-size:88px}
+  .hp2.ci .cats{columns:1;margin-top:28px}
+  .hp2.ci .list{margin-top:26px}
+  .hp2.ci .list li{display:block;padding:18px 0}
+  .hp2.ci .list h3{font-size:23px}
+  .hp2.ci .list p{font-size:16px;margin-top:4px}
+  .hp2.ci .verdict{font-size:27px}
+  .hp2.ci .uk{grid-template-columns:1fr;gap:28px;margin-top:26px}
+  .hp2.ci .people{grid-template-columns:1fr;gap:22px;margin-top:26px}
+  .hp2.ci .ways{padding:52px 0}
+  .hp2.ci .ways ul{grid-template-columns:1fr;gap:26px;margin-top:26px}
+}
