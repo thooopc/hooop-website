@@ -47,8 +47,10 @@ now". The page listed five reports with no files behind them, two of them
 carrying figures nobody could source ("500+ Indian D2C brands", "78% ... only
 12% buy"). It now 301s to `/thinking/how-indian-brands-verify-sustainability-claims`,
 the article on the one real report (Green Is the New Lie), via `vercel.json`.
-Do not confuse it with the homepage's own `id="research"` survey section or
-`SITE_CONTENT.researchProof`; both stay.
+The homepage's own survey section (`id="research"`) went too, on 28 Dec 2026:
+the 70% in it was not ours and the 35% is unresolved (see the comment in
+`src/HomeV2.jsx`). The study is now only the Green Is the New Lie card in
+"Work you can look up". `SITE_CONTENT.researchProof` is unused but left in place.
 
 **If you add a navigation control, use `AppLink`.** A `<button onClick>` is
 invisible to a crawler and silently undoes this.

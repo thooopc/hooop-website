@@ -46,7 +46,6 @@ const SITE_CONTENT = {
     headline: "We asked 150 Indian marketers how green claims actually get verified.",
     stats: [
       { figure: "35%", line: "of sustainability claims reach the public with no independent check behind them" },
-      { figure: "70%", line: "of companies with strong credentials stay quiet about them rather than risk the scrutiny" },
       { figure: "#1", line: "barrier is missing data, not bad intent. Marketers are asked to prove what they cannot see" },
     ],
     // ASCI removed 21 Oct 2026 on Arvind's instruction: "we are not involving
@@ -178,7 +177,7 @@ const SITE_CONTENT = {
             { heading: "What we do not know" },
             "We do not know the timeline. Enforcement on green claims in India has been slower and far less public than on food, and we have no basis for saying when that changes.",
             "We are also not certain the approach transfers cleanly. Food claims are largely verifiable from the product itself; environmental claims usually are not. That may mean enforcement lands differently rather than simply later.",
-            "There is a risk in the other direction too. Our own survey found roughly a third of Indian sustainability claims go out with no independent check \u2014 but it also found that seventy per cent of companies with genuinely strong credentials say nothing at all, from fear of scrutiny. A crackdown that pushes more brands into silence is not a good outcome either.",
+            "There is a risk in the other direction too. Our own survey found roughly a third of Indian sustainability claims go out with no independent check. But some companies doing good work say nothing at all. A crackdown that pushes more brands into silence is not a good outcome either.",
             { heading: "Where we have got to" },
             "The food industry is getting a live demonstration of what happens when a claim outruns its evidence. The words are the same. The regulations rhyme. The main difference is that green claims have not had their turn yet.",
             "The next decade of marketing will not belong to brands with the loudest sustainability stories. It will belong to the ones that can demonstrate them.",
@@ -202,7 +201,7 @@ const SITE_CONTENT = {
             "An internal assessment is not nothing. Someone looked. But it is the same organisation marking its own homework, and under India's current rules that is no longer a defensible position if a claim is challenged.",
             { heading: "This is usually process, not intent" },
             "It would be easy to read thirty-five per cent as evidence that a third of Indian brands are deliberately misleading people. We do not think that is what is happening, and the rest of the data does not support it either.",
-            "Seventy per cent of companies with genuinely strong sustainability credentials told us they hold back from talking about them — what the industry has started calling greenhushing. These are not bad actors. They are teams who are doing real work and are frightened of being picked apart for the parts they have not solved yet.",
+            "Some companies with strong credentials hold back from talking about them. The industry calls this greenhushing. These are not bad actors. They are teams who are doing real work and are frightened of being picked apart for the parts they have not solved yet.",
             "The most common barrier cited was not cost or cynicism. It was data. Marketers are asked to make claims about supply chains they cannot see into, using figures that sit with procurement, or with a supplier, or nowhere at all. The claim goes out because a campaign has a deadline and the substantiation does not have an owner.",
             "That is a process problem. Process problems are fixable, which is the more useful way to look at this.",
             { heading: "What changed, and why it matters now" },
@@ -2574,8 +2573,8 @@ const GreenwashingView = ({ navigateTo }) => {
                             frontTitle="Fear of Scrutiny" 
                             frontIcon={Eye} 
                             color="#EF4444"
-                            backStat="70%"
-                            backText="of companies with strong credentials engage in greenhushing to avoid criticism."
+                            backStat="Silence"
+                            backText="Some companies with real credentials stay quiet rather than be picked apart."
                         />
                         <FlipCard 
                             frontTitle="Uncertainty" 
@@ -2608,7 +2607,7 @@ const GreenwashingView = ({ navigateTo }) => {
                             type="High Performance / Low Talk"
                             icon={MicOff}
                             description="Doing good in silence. Often driven by fear of scrutiny or perfectionism."
-                            stat="70% of companies with strong credentials engage in this."
+                            stat="This is called greenhushing."
                             subtext="RISK: Missed Opportunities"
                             color="#607D8B"
                         />

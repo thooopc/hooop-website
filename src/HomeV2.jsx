@@ -5,11 +5,10 @@
 // Settled by Arvind, do not change: the headlines, the four practice names, a
 // down arrow at every section break, the manifesto opening from the button here
 // only, no client results, ASCI not credited, no em dashes, no survey-method
-// paragraph (only the "Read about the study" link).
+// paragraph.
 //
-// Numbers: 35%, 70%, #1 and the 30/22/13/20/15 split are HOOOP's own study,
-// Green Is the New Lie (split published in
-// /thinking/how-indian-brands-verify-sustainability-claims). 88% Kantar
+// Numbers: no survey figures on this page since 28 Dec 2026 (see the note where
+// the survey band used to be). 88% Kantar
 // Sustainable Transformation. 4.1% Kantar Sustainable Behaviour Ad Tracker, with
 // Ad Net Zero, Q3 2026. 93% / 10% Kantar Sustainability Sector Index.
 //
@@ -73,7 +72,7 @@ const Arrow = () => (
 );
 
 // In-page jumps. The href keeps them working with no script; the click handler
-// scrolls without adding #research to the address, which the router would
+// scrolls without adding #ads to the address, which the router would
 // otherwise read on the back button.
 const jump = (e, id) => {
   const el = typeof document !== 'undefined' && document.getElementById(id);
@@ -159,34 +158,20 @@ export default function HomeV2({ AppLink, go, goPost, pathFor }) {
           <p className="lede">Most people want to live more sustainably. They need options that are easy to find, easy to trust and worth the price.</p>
           <p className="claim">We apply <u>marketing science</u> to turn better options into choices people actually make.</p>
           <div className="cta">
-            <a className="btn dark" href="#research" onClick={(e) => jump(e, 'research')}>See the evidence <span aria-hidden="true">&darr;</span></a>
+            <a className="btn dark" href="#ads" onClick={(e) => jump(e, 'ads')}>See the evidence <span aria-hidden="true">&darr;</span></a>
             {page('contact', 'btn soft-b', 'Write to us')}
           </div>
         </div>
         <div className="lens"><img src="/hooop-mark-trim.png" alt="The HOOOP Collective" width="154" height="234" /></div>
       </div></section>
 
-      <Down to="research" label="Scroll to the research" />
-
-      <section className="band" id="research"><div className="w">
-        <h2 className="reveal">We asked 150 Indian marketers how green claims get verified.</h2>
-        <div className="chk reveal">
-          <div className="brk"><b>35%</b><span>of claims are checked by the team itself, or not at all</span></div>
-          <ul className="bar">
-            <li style={{ '--v': 30 }}><i></i><b>30%</b><span>Outside certification</span></li>
-            <li style={{ '--v': 22 }}><i></i><b>22%</b><span>Legal sign-off</span></li>
-            <li style={{ '--v': 13 }}><i></i><b>13%</b><span>Supplier data</span></li>
-            <li style={{ '--v': 20 }} className="t1"><i></i><b>20%</b><span>The team's own check</span></li>
-            <li style={{ '--v': 15 }} className="t2"><i></i><b>15%</b><span>Not verified</span></li>
-          </ul>
-        </div>
-        <div className="two reveal">
-          <div><b>70%</b><p>of companies with strong credentials hold back from talking about them. There is a lot of good work nobody hears about.</p></div>
-          <div><b>#1</b><p>barrier is missing data, not bad intent. That is a fixable problem.</p></div>
-        </div>
-        {post(STUDY, 'more-l reveal', <>Read about the study &rarr;</>, { style: { marginTop: 20 } })}
-      </div></section>
-
+      {/* The survey band (35%, the verification bars, 70%, #1) was removed on
+          28 Dec 2026. Arvind: "lets remove that section around the report all
+          together, we can just mention that below in our work you can look up
+          section". The 70% was not from our survey (South Pole coverage, never
+          stated in South Pole's own release), and what the 35% counts is still
+          unresolved. The study lives on as the Green Is the New Lie card in
+          #made. Don't bring survey numbers back here until both are settled. */}
       <Down to="ads" label="Scroll to what people want and what they see" />
 
       <section className="band" id="ads"><div className="w">
